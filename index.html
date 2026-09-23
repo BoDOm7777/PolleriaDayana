@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pollería Dayana - Carta Digital en Mesa</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #FF6B35;
+            --primary-dark: #e55a26;
+            --secondary-color: #F7C59F;
+            --dark-color: #12121e;
+            --bg-body: #f8f9fa;
+            --surface: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+
+        [data-bs-theme="dark"] {
+            --bg-body: #0d1117;
+            --surface: #161b22;
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --border-color: #30363d;
+            --card-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding-bottom: 95px;
+        }
+
+        /* Botón Dark Mode */
+        .theme-toggle-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 1050;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Hero Header */
+        .hero-header {
+            position: relative;
+            min-height: 270px; 
+            overflow: hidden;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .hero-carousel {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-carousel .carousel-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .hero-carousel .carousel-item {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-carousel .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center; 
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(18, 18, 30, 0.7); 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hero-overlay a, .hero-overlay button {
+            pointer-events: auto;
+        }
+
+        .hero-tagline {
+            color: var(--secondary-color);
+            font-size: 13.5px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+        }
+
+        /* Redes Sociales */
+        .social-bar {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .social-link {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Barra Informativa de Pagos */
+        .table-info-strip {
+            background-color: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 10px 16px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--card-shadow);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .table-info-strip:hover {
+            transform: scale(1.01);
+        }
+
+        .info-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-pill i {
+            color: #10b981;
+            font-size: 16px;
+        }
+
+        .info-pill strong {
+            color: var(--text-main);
+        }
+
+        /* Contenedor Principal */
+        .menu-container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Buscador */
+        .search-box {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 18px 12px 42px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            background: var(--surface);
+            color: var(--text-main);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* Pestañas de Categoría */
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 22px;
+            scrollbar-width: none;
+        }
+
+        .category-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-tab {
+            white-space: nowrap;
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: var(--surface);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .category-tab.active {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Grid de Platos */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* Tarjeta de Plato */
+        .dish-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        }
+
+        .dish-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 210px;
+            background-color: #1a1a24;
+            overflow: hidden;
+        }
+
+        .dish-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.4s ease;
+        }
+
+        .dish-card:hover .dish-img {
+            transform: scale(1.05);
+        }
+
+        .dish-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(18, 18, 30, 0.85);
+            backdrop-filter: blur(4px);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            z-index: 2;
+        }
+
+        .dish-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .dish-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .dish-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .dish-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 10px;
+        }
+
+        .dish-price {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .dish-view-btn {
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--primary-color);
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Botón Flotante Inferior */
+        .bottom-actions-container {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1040;
+            width: 90%;
+            max-width: 420px;
+        }
+
+        .info-order-box {
+            width: 100%;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #fff;
+            border: 1px solid rgba(255, 107, 53, 0.4);
+            border-radius: 25px;
+            padding: 10px 16px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        [data-bs-theme="light"] .info-order-box {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #fff;
+        }
+
+        .info-order-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+        }
+
+        .info-order-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 107, 53, 0.2);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .info-order-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+            text-align: left;
+        }
+
+        .info-order-text strong {
+            font-size: 13px;
+            color: #fff;
+        }
+
+        .info-order-text small {
+            font-size: 11.5px;
+            color: var(--secondary-color);
+        }
+
+        .info-order-badge {
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 10px;
+            border-radius: 12px;
+            color: #f1f5f9;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Modales */
+        .modal-content {
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: var(--surface);
+            color: var(--text-main);
+        }
+
+        .modal-dish-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            object-position: center;
+            background-color: #1a1a24;
+        }
+
+        .dish-feature-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11.5px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: var(--bg-body);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+
+        /* Loading */
+        .loading-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .spinner {
+            width: 44px;
+            height: 44px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Garantizar que el color primario de la marca sea siempre el naranja oficial de Dayana */
+        .text-primary, 
+        .text-primary:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .bg-primary {
+            background-color: var(--primary-color) !important;
+            color: #ffffff !important;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 14px rgba(255, 107, 53, 0.3) !important;
+        }
+
+        .btn-primary:hover, 
+        .btn-primary:focus, 
+        .btn-primary:active {
+            background-color: var(--primary-dark) !important;
+            border-color: var(--primary-dark) !important;
+            color: #ffffff !important;
+        }
+
+        #modalPrice {
+            color: var(--primary-color) !important;
+        }
+
+        #modalCategory {
+            background-color: var(--primary-color) !important;
+            color: #ffffff !important;
+        }
+
+        /* Video Broma Limpio (Sin barras ni controles de reproducción) */
+        #jokeVideo {
+            outline: none !important;
+            border: none !important;
+            pointer-events: none !important;
+            user-select: none !important;
+            -webkit-user-select: none;
+        }
+        #jokeVideo::-webkit-media-controls,
+        #jokeVideo::-webkit-media-controls-enclosure,
+        #jokeVideo::-webkit-media-controls-panel,
+        #jokeVideo::-webkit-media-controls-play-button,
+        #jokeVideo::-webkit-media-controls-timeline,
+        #jokeVideo::-webkit-media-controls-current-time-display,
+        #jokeVideo::-webkit-media-controls-time-remaining-display,
+        #jokeVideo::-webkit-media-controls-mute-button,
+        #jokeVideo::-webkit-media-controls-volume-slider {
+            display: none !important;
+            -webkit-appearance: none !important;
+            opacity: 0 !important;
+        }
+
+        /* Firma de Autor Discreta */
+        .author-watermark {
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            opacity: 0.28;
+            transition: opacity 0.3s ease;
+            user-select: none;
+            margin-top: 35px;
+            margin-bottom: 10px;
+        }
+
+        .author-watermark:hover {
+            opacity: 0.8;
+        }
+
+        /* Pantalla de Bienvenida (Splash Screen) */
+        .welcome-splash {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at center, #1e1b24 0%, #0d0f14 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            cursor: pointer;
+            transition: opacity 0.5s ease, visibility 0.5s ease, transform 0.5s ease;
+        }
+
+        .welcome-splash.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(1.04);
+        }
+
+        .splash-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            max-width: 380px;
+            width: 90%;
+            animation: splashEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes splashEntrance {
+            from {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .splash-logo-wrap {
+            margin-bottom: 18px;
+        }
+
+        .splash-logo {
+            max-width: 250px;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 25px rgba(255, 107, 53, 0.45));
+            animation: splashPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes splashPulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(255, 107, 53, 0.35)); }
+            50% { transform: scale(1.03); filter: drop-shadow(0 0 28px rgba(255, 107, 53, 0.65)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(255, 107, 53, 0.35)); }
+        }
+
+        .splash-title {
+            color: #ffffff;
+            font-size: 17.5px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: 0.2px;
+            text-align: center;
+        }
+
+        .splash-subtitle {
+            color: var(--secondary-color);
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .splash-progress-container {
+            width: 140px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 auto 10px;
+        }
+
+        .splash-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), #ff9f43);
+            border-radius: 10px;
+            animation: splashLoading 1.8s ease-in-out forwards;
+        }
+
+        @keyframes splashLoading {
+            0% { width: 0%; }
+            60% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        .splash-skip-hint {
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 11px;
+            letter-spacing: 0.3px;
+            text-align: center;
+            display: block;
+        }
+
+        @media (min-width: 768px) {
+            .hero-header {
+                height: 420px; 
+                border-bottom-left-radius: 35px;
+                border-bottom-right-radius: 35px;
+            }
+            .hero-overlay .animate__zoomIn {
+                max-width: 300px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pantalla de Bienvenida (Splash Screen) -->
+    <div id="welcomeSplash" class="welcome-splash" onclick="closeSplashScreen()" title="Toca para entrar">
+        <div class="splash-content text-center">
+            <div class="splash-logo-wrap">
+                <img src="./img/logo_clean.png" alt="Pollería Dayana" class="splash-logo">
+            </div>
+            <div class="splash-text-wrap">
+                <h4 class="splash-title">¡Bienvenidos a Pollería Dayana!</h4>
+                <p class="splash-subtitle">🍗 Gusto y sabor para usted 🍗</p>
+                <div class="splash-progress-container">
+                    <div class="splash-progress-bar"></div>
+                </div>
+                <small class="splash-skip-hint"><i class="fas fa-hand-pointer me-1"></i> Toca para entrar</small>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Botón Dark Mode -->
+    <button class="theme-toggle-btn" id="themeToggleBtn" title="Cambiar tema">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <!-- Encabezado con Carrusel -->
+    <header class="hero-header">
+        <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="3500" data-bs-pause="false">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="./img/local1.jpeg" alt="Pollería Dayana 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="./img/local2.jpeg" alt="Pollería Dayana 2">
+                </div>
+                <div class="carousel-item">
+                    <img src="./img/local3.jpeg" alt="Pollería Dayana 3">
+                </div>
+                <div class="carousel-item">
+                    <img src="./img/local4.jpeg" alt="Pollería Dayana 4">
+                </div>
+                <div class="carousel-item">
+                    <img src="./img/local5.jpeg" alt="Pollería Dayana 5">
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-overlay">
+            <div class="animate__animated animate__zoomIn" style="width: 100%; max-width: 260px; margin-bottom: -70px;">
+                <img src="./img/logo.png" alt="Logo Dayana" style="width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.6));">
+            </div>
+            
+            <p class="hero-tagline fs-6" style="color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">🍗 ¡Gusto y sabor para usted! 🍗</p>
+
+            <!-- Redes Sociales Oficiales -->
+            <nav class="social-bar" aria-label="Redes Sociales">
+                <a href="https://wa.me/51974745216?text=Hola%20Poller%C3%ADa%20Dayana,%20deseo%20hacer%20un%20pedido%20o%20consulta" target="_blank" class="social-link" title="WhatsApp Delivery"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.facebook.com/polleriaDayana.Cusco?locale=es_LA" target="_blank" class="social-link" title="Facebook Oficial"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.tiktok.com/@cuscopolleria.dayana?is_from_webapp=1&sender_device=pc" target="_blank" class="social-link" title="TikTok Oficial"><i class="fab fa-tiktok"></i></a>
+                <a href="https://maps.google.com" target="_blank" class="social-link" title="Opiniones Google"><i class="fas fa-star"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Menú Principal -->
+    <main class="menu-container">
+
+        <!-- Barra informativa de Métodos de Pago en Mesa -->
+        <div class="table-info-strip" onclick="openPaymentsModal()">
+            <div class="info-pill">
+                <i class="fas fa-wallet"></i>
+                <span>Aceptamos en Caja: <strong>Yape, Plin, Tarjetas y Efectivo</strong> <small class="text-primary">(Ver cómo pedir)</small></span>
+            </div>
+        </div>
+
+        <!-- Buscador -->
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" class="form-control" id="searchProducts" placeholder="Buscar plato, combo, bebida...">
+        </div>
+
+        <!-- Filtro de Categorías -->
+        <nav class="category-tabs" id="categoryTabs">
+            <button class="category-tab active" data-category="all">Todos los platos</button>
+        </nav>
+
+        <!-- Grid de Platos -->
+        <section class="menu-grid" id="menuGrid">
+            <!-- Se carga dinámicamente -->
+        </section>
+
+
+        <!-- Firma de Autor Discreta -->
+        <footer class="text-center">
+            <p class="author-watermark">desarrollado por yeison</p>
+        </footer>
+    </main>
+
+    <!-- Aviso Fijo Inferior: Pedido y Pago en Caja -->
+    <div class="bottom-actions-container">
+        <div class="info-order-box" onclick="openOrderInfoModal()">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="info-order-icon">
+                        <i class="fas fa-cash-register"></i>
+                    </div>
+                    <div class="info-order-text">
+                        <strong>Primero se pide y paga en Caja</strong>
+                        <small>¿Necesitas ayuda? Llama a un mozo</small>
+                    </div>
+                </div>
+                <span class="info-order-badge"><i class="fas fa-info-circle"></i> Info</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detalle del Plato -->
+    <div class="modal fade" id="modalDish" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <span class="badge bg-primary" id="modalCategory">Categoría</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-2">
+                    <div class="text-center mb-3">
+                        <img id="modalImg" src="" alt="Plato" class="modal-dish-img rounded-4">
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="modal-title fw-bold" id="modalTitle">Nombre del Plato</h4>
+                        <span class="text-primary fw-bold fs-4" id="modalPrice">S/ 0.00</span>
+                    </div>
+                    <div id="modalPills" class="mb-3"></div>
+                    <p class="text-muted small" id="modalDescription">Descripción detallada del plato.</p>
+                    <div class="mt-4 pt-3 border-top">
+                        <button class="btn btn-primary w-100 rounded-pill py-2.5 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" onclick="triggerJokeOrder()" style="background-color: #FF6B35; border: none; font-size: 1.05rem;">
+                            <i class="fas fa-bell"></i> Pedir plato
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Broma Pedir Plato -->
+    <div class="modal fade" id="modalJoke" tabindex="-1" data-bs-backdrop="static" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content overflow-hidden border-0 shadow-lg rounded-4 text-center">
+                <div class="modal-header border-0 pb-0 justify-content-end">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" onclick="stopJokeVideo()"></button>
+                </div>
+                <div class="modal-body px-3 pt-0 pb-4">
+                    <div class="badge bg-danger px-3 py-2 rounded-pill fs-6 mb-2 animate__animated animate__bounceIn">
+                        <i class="fas fa-exclamation-triangle me-1"></i> ¡ALTO AHÍ! 😂
+                    </div>
+                    <h4 class="fw-bold mb-3" style="color: var(--text-main);">¡Paga primero en caja! 🍗🏃‍♂️</h4>
+                    
+                    <div class="rounded-4 overflow-hidden shadow-sm bg-black mb-3 position-relative mx-auto" style="width: 100%; max-width: 420px; height: 330px; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+                        <video id="jokeVideo" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.85); transform-origin: center center; pointer-events: none;">
+                            <source src="img/broma.mp4" type="video/mp4">
+                            Tu navegador no soporta video.
+                        </video>
+                    </div>
+
+                    <p class="text-muted small mb-3">En Pollería Dayana primero se pide y se cancela en caja antes del consumo 😉</p>
+                    <button class="btn btn-primary w-100 rounded-pill py-2.5 fw-bold shadow-sm" data-bs-dismiss="modal" onclick="stopJokeVideo()" style="background-color: #FF6B35; border: none; font-size: 1rem;">
+                        ¡Ya entendí, voy a la caja! 🏃💨
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Información de Pagos -->
+    <div class="modal fade" id="modalPayments" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-2">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-receipt text-primary me-2"></i> Formas de Pago en Mesa</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-0 text-center">
+                    <p class="text-muted small mb-3">Puedes pagar desde la comodidad de tu mesa con cualquiera de estos medios:</p>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <div class="p-3 border rounded-3 bg-body-tertiary">
+                                <h6 class="fw-bold text-success mb-1"><i class="fas fa-mobile-alt"></i> Yape / Plin</h6>
+                                <p class="small text-muted mb-0">Solicita el código QR al mozo o indícale tu número.</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded-3 bg-body-tertiary">
+                                <h6 class="fw-bold text-primary mb-1"><i class="fas fa-credit-card"></i> Tarjetas (POS)</h6>
+                                <p class="small text-muted mb-0">Visa, Mastercard y otras directo a tu mesa.</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="p-3 border rounded-3 bg-body-tertiary">
+                                <h6 class="fw-bold text-warning mb-1"><i class="fas fa-money-bill-wave"></i> Efectivo</h6>
+                                <p class="small text-muted mb-0">Paga con soles en efectivo. Se entrega boleta o factura.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-100 rounded-pill py-2" data-bs-dismiss="modal">Entendido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Información de Pedido y Pago en Caja -->
+    <div class="modal fade" id="modalOrderInfo" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-3">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold text-primary"><i class="fas fa-utensils me-2"></i> Atención en Pollería Dayana</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center pt-3">
+                    <div class="mb-4">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle mb-2" style="width: 60px; height: 60px; font-size: 26px;">
+                            <i class="fas fa-cash-register"></i>
+                        </div>
+                        <h5 class="fw-bold mb-1">Primero se pide y paga en Caja</h5>
+                        <p class="text-muted small mb-0">Para brindarte una atención rápida y ordenada, el pago se realiza antes del consumo.</p>
+                    </div>
+
+                    <div class="text-start bg-body-tertiary p-3 rounded-4 mb-3 border">
+                        <div class="d-flex align-items-start gap-3 mb-3">
+                            <span class="badge bg-primary rounded-pill px-2 py-1">1</span>
+                            <div>
+                                <strong class="d-block text-body">Elige tus platos favoritos</strong>
+                                <small class="text-muted">Revisa con calma toda nuestra carta digital desde tu mesa.</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3 mb-3">
+                            <span class="badge bg-primary rounded-pill px-2 py-1">2</span>
+                            <div>
+                                <strong class="d-block text-body">Pide y paga en Caja</strong>
+                                <small class="text-muted">Acércate a caja. Aceptamos Yape, Plin, Tarjetas y Efectivo.</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3">
+                            <span class="badge bg-success rounded-pill px-2 py-1">3</span>
+                            <div>
+                                <strong class="d-block text-body">¿Necesitas ayuda o alguna duda?</strong>
+                                <small class="text-muted">¡Llama a uno de nuestros mozos! Con gusto se acercará a tu mesa para ayudarte con lo que necesites.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary w-100 rounded-pill py-2 fw-semibold" data-bs-dismiss="modal">¡Entendido, gracias!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        let allProducts = [];
+        const PHONE_NUMBER = "51974745216"; // Número oficial de Pollería Dayana Cusco
+        const IS_DEMO_MODE = (typeof google === 'undefined' || typeof google.script === 'undefined');
+
+        // ============ ORDEN EXACTO DE CATEGORÍAS ============
+        const CATEGORY_ORDER = [
+            'all',
+            'POLLOS A LA BRASA',
+            'PARRILLAS',
+            'PARRILLAS FAMILIARES',
+            'CARNES Y PECHUGAS',
+            'HELADOS Y POSTRES',
+            'BEBIDAS',
+            'COCTELES Y VINOS',
+            'PORCIONES Y ENSALADAS',
+            'COMBOS Y PROMOCIONES'
+        ];
+
+        // ============ CARTA COMPLETA POLLERÍA DAYANA ============
+        const DEMO_PRODUCTS = [
+            // 1. POLLOS A LA BRASA
+            { 
+                ID_PRODUCTO: 'BRASA-01', 
+                NOMBRE: 'Pollo Entero', 
+                CATEGORIA: 'POLLOS A LA BRASA', 
+                PRECIO: 90.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Dos canastas de papas familiares + Ensalada + Cremas + Arroz chaufa',
+                DESCRIPCION: 'Pollo entero horneado al carbón con la sazón tradicional Dayana. Acompañado de papas fritas familiares, ensalada y salsas.',
+                URL_IMAGEN: './img/PLATOS/PolloEntero.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'BRASA-02', 
+                NOMBRE: 'Medio Pollo', 
+                CATEGORIA: 'POLLOS A LA BRASA', 
+                PRECIO: 45.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Una canasta de papas familiares + Ensalada + Cremas + Arroz chaufa',
+                DESCRIPCION: 'Medio pollo jugoso al carbón, porción de papas fritas, ensalada clásica y todas las cremas de la casa.',
+                URL_IMAGEN: './img/PLATOS/medioPollo.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'BRASA-03', 
+                NOMBRE: '1/4 de Pollo', 
+                CATEGORIA: 'POLLOS A LA BRASA', 
+                PRECIO: 23.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Papas fritas + Ensalada + Cremas + Arroz chaufa',
+                DESCRIPCION: 'Pechuga o pierna con papas fritas crocantes, ensalada fresca y cremas polleras artesanales.',
+                URL_IMAGEN: './img/PLATOS/cuartoPollo.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'BRASA-04', 
+                NOMBRE: '1/8 de Pollo', 
+                CATEGORIA: 'POLLOS A LA BRASA', 
+                PRECIO: 13.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Papas fritas + Ensalada + Cremas + Arroz chaufa',
+                DESCRIPCION: 'Porción personal ideal para almuerzo ligero o niños, servido con papas crocantes y ensalada.',
+                URL_IMAGEN: './img/PLATOS/octavo.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'BRASA-05', 
+                NOMBRE: 'Salchipapa', 
+                CATEGORIA: 'POLLOS A LA BRASA', 
+                PRECIO: 10.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Papas fritas + Salchicha + Cremas ',
+                DESCRIPCION: 'Papas fritas crujientes doradas al momento con salchichas ahumadas y todas las cremas.',
+                URL_IMAGEN: './img/PLATOS/salchipapa.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'BRASA-06', 
+                NOMBRE: 'Salchipollo', 
+                CATEGORIA: 'POLLOS A LA BRASA', 
+                PRECIO: 18.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Papas fritas + Salchicha + Pollo a la brasa + Cremas',
+                DESCRIPCION: 'Generosa porción de papas crocantes con trozos de pollo a la brasa deshilachado y salchicha.',
+                URL_IMAGEN: './img/PLATOS/Salchipollo.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'BRASA-07', 
+                NOMBRE: 'Chaufa Brasa', 
+                CATEGORIA: 'POLLOS A LA BRASA', 
+                PRECIO: 18.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Arroz chaufa + Pollo a la brasa deshilachado',
+                DESCRIPCION: 'Arroz chaufa salteado al wok con trozos seleccionados de nuestro jugoso pollo a la brasa.',
+                URL_IMAGEN: './img/PLATOS/chaufaBrasa.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'BRASA-08', 
+                NOMBRE: '1/8 de Pollo Puro Arroz', 
+                CATEGORIA: 'POLLOS A LA BRASA', 
+                PRECIO: 13.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: '1/8 de pollo + Puro arroz chaufa',
+                DESCRIPCION: 'Un octavo de pollo a la brasa servido exclusivamente sobre una generosa porción de arroz chaufa.',
+                URL_IMAGEN: './img/PLATOS/octavo.jpg' 
+            },
+
+            // 2. PARRILLAS
+            { 
+                ID_PRODUCTO: 'PARR-01', 
+                NOMBRE: 'Piqueo Especial + 2 Aperitivos', 
+                CATEGORIA: 'PARRILLAS', 
+                PRECIO: 69.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Piqueo variado a la parrilla + 2 Aperitivos de cortesía',
+                DESCRIPCION: 'Combinación parrillera con anticuchos, mollejas, chorizo, papas andinas y ensalada más dos copas de aperitivo.',
+                URL_IMAGEN: './img/PLATOS/piqueo.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PARR-02', 
+                NOMBRE: 'Brasa Extremo', 
+                CATEGORIA: 'PARRILLAS', 
+                PRECIO: 37.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: '1/4 de pollo a la brasa + Anticucho + Mollejas + Papas andinas y Ensalada',
+                DESCRIPCION: 'La máxima combinación de la casa: pollo a la brasa con lo mejor de los achurados a la parrilla.',
+                URL_IMAGEN: './img/PLATOS/BrasaExtremo.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PARR-03', 
+                NOMBRE: 'Brasa a lo Pobre', 
+                CATEGORIA: 'PARRILLAS', 
+                PRECIO: 25.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: '1/4 de pollo + Huevo frito + Plátano frito + Papas y Arroz',
+                DESCRIPCION: 'Clásico cuarto de pollo servido con plátanos dorados, huevos montados y papas fritas.',
+                URL_IMAGEN: './img/PLATOS/brasaPobre.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PARR-04', 
+                NOMBRE: 'Champiñones a la Parrilla', 
+                CATEGORIA: 'PARRILLAS', 
+                PRECIO: 15.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Champiñones frescos + Papas fritas y Ensalada',
+                DESCRIPCION: 'Frescos champiñones sazonados a la parrilla con mantequilla y aromas de la casa.',
+                URL_IMAGEN: './img/PLATOS/Champinones.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PARR-05', 
+                NOMBRE: 'Anticucho a la Parrilla', 
+                CATEGORIA: 'PARRILLAS', 
+                PRECIO: 25.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: '2 Palos de anticucho de corazón + Papas fritas y Ensalada',
+                DESCRIPCION: 'Tiernos trozos de corazón de res marinados en ají panca y especias a la brasa.',
+                URL_IMAGEN: './img/PLATOS/piqueo.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PARR-06', 
+                NOMBRE: 'Chorizo (Acompañado con papas)', 
+                CATEGORIA: 'PARRILLAS', 
+                PRECIO: 15.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Chorizos parrilleros + Papas fritas',
+                DESCRIPCION: 'Chorizos parrilleros dorados a fuego vivo acompañados con papas fritas crocantes.',
+                URL_IMAGEN: './img/PLATOS/salchicha.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PARR-07', 
+                NOMBRE: 'Mollejas a la Parrilla', 
+                CATEGORIA: 'PARRILLAS', 
+                PRECIO: 23.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Mollejas a la parrilla + Papas andinas y Ensalada',
+                DESCRIPCION: 'Deliciosas mollejas marinadas y asadas a la brasa.',
+                URL_IMAGEN: './img/PLATOS/BrasaExtremo.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PARR-08', 
+                NOMBRE: '1/2 Mollejas a la Parrilla', 
+                CATEGORIA: 'PARRILLAS', 
+                PRECIO: 14.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Media porción de mollejas + Papas andinas y Ensalada',
+                DESCRIPCION: 'Media porción personal de mollejas tiernas a la parrilla.',
+                URL_IMAGEN: './img/PLATOS/BrasaExtremo.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PARR-09', 
+                NOMBRE: 'Choncholí a la Parrilla', 
+                CATEGORIA: 'PARRILLAS', 
+                PRECIO: 23.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Choncholí dorado + Papas andinas y Ensalada',
+                DESCRIPCION: 'Tradicional choncholí crocante con sazón parrillera andina.',
+                URL_IMAGEN: './img/PLATOS/BrasaExtremo.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PARR-10', 
+                NOMBRE: 'Piqueo Parrillero', 
+                CATEGORIA: 'PARRILLAS', 
+                PRECIO: 42.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Selección de cortes y embutidos + Papas y Ensalada',
+                DESCRIPCION: 'Ideal para compartir en mesa con amigos o familia mientras disfrutas.',
+                URL_IMAGEN: './img/PLATOS/piqueo.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PARR-11', 
+                NOMBRE: 'Alitas Acevichadas', 
+                CATEGORIA: 'PARRILLAS', 
+                PRECIO: 14.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Papas andinas + Ensalada fresca',
+                DESCRIPCION: 'Alitas crujientes bañadas en nuestra salsa acevichada de autor.',
+                URL_IMAGEN: './img/PLATOS/rondaAlitas.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PARR-12', 
+                NOMBRE: 'Alitas Tradicionales / BBQ', 
+                CATEGORIA: 'PARRILLAS', 
+                PRECIO: 14.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Papas footprints + Ensalada fresca',
+                DESCRIPCION: 'Alitas doradas glaseadas con salsa barbacoa ahumada artesanal.',
+                URL_IMAGEN: './img/PLATOS/rondaAlitas.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PARR-13', 
+                NOMBRE: 'Alitas Buffalo', 
+                CATEGORIA: 'PARRILLAS', 
+                PRECIO: 14.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Papas andinas + Ensalada fresca',
+                DESCRIPCION: 'Alitas picantes estilo buffalo americano para paladares exigentes.',
+                URL_IMAGEN: './img/PLATOS/rondaAlitas.jpg' 
+            },
+
+            // 3. PARRILLAS FAMILIARES
+            { 
+                ID_PRODUCTO: 'PFAM-01', 
+                NOMBRE: 'Parrillada Fina', 
+                CATEGORIA: 'PARRILLAS FAMILIARES', 
+                PRECIO: 89.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Cortes finos seleccionados + Canasta de papas + Ensalada grande',
+                DESCRIPCION: 'Selección de cortes tiernos de res, cerdo y pollo con papas andinas y ensalada parrillera.',
+                URL_IMAGEN: './img/PLATOS/parrillaEspecial.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PFAM-02', 
+                NOMBRE: 'Parrillada Especial', 
+                CATEGORIA: 'PARRILLAS FAMILIARES', 
+                PRECIO: 99.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Carnes finas, anticuchos, chorizos, mollejas + Papas familiares y Ensalada',
+                DESCRIPCION: 'Parrilla completa familiar para 4 a 5 personas con todas las especialidades al carbón.',
+                URL_IMAGEN: './img/PLATOS/parrillaEspecial.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PFAM-03', 
+                NOMBRE: '1/2 Parrillada', 
+                CATEGORIA: 'PARRILLAS FAMILIARES', 
+                PRECIO: 54.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Porción para 2 personas + Papas y Ensalada',
+                DESCRIPCION: 'Media porción generosa de nuestra parrillada especial con guarniciones.',
+                URL_IMAGEN: './img/PLATOS/parrillaEspecial.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PFAM-04', 
+                NOMBRE: 'Parrilla del Chef', 
+                CATEGORIA: 'PARRILLAS FAMILIARES', 
+                PRECIO: 115.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Cortes premium + Chuletas + Achurados + Papas y Ensalada gourmet',
+                DESCRIPCION: 'La obra maestra de nuestro parrillero jefe para mesas especiales.',
+                URL_IMAGEN: './img/PLATOS/chuleta.jpg' 
+            },
+
+            // 4. CARNES Y PECHUGAS
+            { 
+                ID_PRODUCTO: 'CARN-01', 
+                NOMBRE: 'Pechuga Campesina', 
+                CATEGORIA: 'CARNES Y PECHUGAS', 
+                PRECIO: 28.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Pechuga a la parrilla + Papas fritas y Ensalada',
+                DESCRIPCION: 'Filete de pechuga jugosa a las finas hierbas con guarniciones.',
+                URL_IMAGEN: './img/PLATOS/pechugaLight.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'CARN-02', 
+                NOMBRE: 'Pechuga Rellena', 
+                CATEGORIA: 'CARNES Y PECHUGAS', 
+                PRECIO: 29.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Pechuga rellena con jamón y queso + Papas y Ensalada',
+                DESCRIPCION: 'Pechuga de pollo rellena con jamón y queso fundido, dorada a la perfección.',
+                URL_IMAGEN: './img/PLATOS/pechugaLight.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'CARN-03', 
+                NOMBRE: 'Pechuga Light', 
+                CATEGORIA: 'CARNES Y PECHUGAS', 
+                PRECIO: 26.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Pechuga a la plancha + Ensalada fresca mixta (sin papas)',
+                DESCRIPCION: 'Opción saludable baja en grasa, tierna pechuga a la plancha con vegetales frescos.',
+                URL_IMAGEN: './img/PLATOS/pechugaLight.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'CARN-04', 
+                NOMBRE: '1/4 de Pollo Deshuesado a la Parrilla', 
+                CATEGORIA: 'CARNES Y PECHUGAS', 
+                PRECIO: 24.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Pollo deshuesado al carbón + Papas y Ensalada',
+                DESCRIPCION: 'Cuarto de pollo deshuesado y asado a la parrilla con sazón chimichurri.',
+                URL_IMAGEN: './img/PLATOS/deshuesado.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'CARN-05', 
+                NOMBRE: 'Lomo Fino', 
+                CATEGORIA: 'CARNES Y PECHUGAS', 
+                PRECIO: 58.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Porción entera + Papas doradas y Ensalada (Media porción a 29.90)',
+                DESCRIPCION: 'Corte de lomo fino suave y jugoso sellado al término de su preferencia.',
+                URL_IMAGEN: './img/PLATOS/LomoFino.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'CARN-06', 
+                NOMBRE: 'Bife a la Parrilla', 
+                CATEGORIA: 'CARNES Y PECHUGAS', 
+                PRECIO: 56.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Porción entera + Papas y Ensalada (Media porción a 28.90)',
+                DESCRIPCION: 'Bife angosto con borde de grasa crujiente y centro tierno.',
+                URL_IMAGEN: './img/PLATOS/LomoFino.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'CARN-07', 
+                NOMBRE: 'Bistec a lo Pobre', 
+                CATEGORIA: 'CARNES Y PECHUGAS', 
+                PRECIO: 32.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Bistec de res + Plátano + Huevo montado + Papas y Arroz',
+                DESCRIPCION: 'Tradicional bistec jugoso con huevo frito, plátano frito y papas crocantes.',
+                URL_IMAGEN: './img/PLATOS/LomoFino.jpg' 
+            },
+
+            // 5. HELADOS Y POSTRES
+            { 
+                ID_PRODUCTO: 'POST-01', 
+                NOMBRE: 'Porción Simple de Helado', 
+                CATEGORIA: 'HELADOS Y POSTRES', 
+                PRECIO: 5.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: '2 Bolas de helado artesanal',
+                DESCRIPCION: 'Elige tus sabores favoritos: fresa, vainilla, lúcuma o chocolate.',
+                URL_IMAGEN: './img/PLATOS/helado2bolas.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'POST-02', 
+                NOMBRE: 'Porción Triple de Helado', 
+                CATEGORIA: 'HELADOS Y POSTRES', 
+                PRECIO: 7.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: '3 Bolas de helado + Fudge de chocolate',
+                DESCRIPCION: 'Tres generosas bolas de helado con salsa de chocolate o fresa.',
+                URL_IMAGEN: './img/PLATOS/helado3bolas.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'POST-03', 
+                NOMBRE: 'Banana Split', 
+                CATEGORIA: 'HELADOS Y POSTRES', 
+                PRECIO: 12.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Plátano + 3 Bolas de helado + Crema chantilly + Cerezas',
+                DESCRIPCION: 'Clásico postre con plátano split, barquillos, grageas y chantilly.',
+                URL_IMAGEN: './img/PLATOS/banana-split.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'POST-04', 
+                NOMBRE: 'Torta Tres Leches', 
+                CATEGORIA: 'HELADOS Y POSTRES', 
+                PRECIO: 8.50, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Porción individual',
+                DESCRIPCION: 'Bizcocho esponjoso bañado en tres tipos de leche con canela molida.',
+                URL_IMAGEN: './img/PLATOS/torta3leches.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'POST-05', 
+                NOMBRE: 'Torta de Chocolate', 
+                CATEGORIA: 'HELADOS Y POSTRES', 
+                PRECIO: 8.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Porción individual',
+                DESCRIPCION: 'Porción de suave y húmeda torta de chocolate con fudge artesanal.',
+                URL_IMAGEN: './img/PLATOS/torta3leches.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'POST-06', 
+                NOMBRE: 'Gelatina en Vaso Descartable', 
+                CATEGORIA: 'HELADOS Y POSTRES', 
+                PRECIO: 2.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Vaso personal para llevar o mesa',
+                DESCRIPCION: 'Refrescante gelatina de sabores surtidos.',
+                URL_IMAGEN: './img/PLATOS/gelatinaD.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'POST-07', 
+                NOMBRE: 'Gelatina en Vaso de Vidrio', 
+                CATEGORIA: 'HELADOS Y POSTRES', 
+                PRECIO: 3.50, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Presentación en copa de vidrio',
+                DESCRIPCION: 'Elegante presentación en copa fría con capas de sabor.',
+                URL_IMAGEN: './img/PLATOS/gelatinaV.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'POST-08', 
+                NOMBRE: 'Gelatina con Gomitas', 
+                CATEGORIA: 'HELADOS Y POSTRES', 
+                PRECIO: 4.50, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Gelatina + Topping de gomitas dulces',
+                DESCRIPCION: 'Divertida combinación favorita de los niños con ositos de gomita.',
+                URL_IMAGEN: './img/PLATOS/gelatinaG.jpg' 
+            },
+
+            // 6. BEBIDAS
+            { 
+                ID_PRODUCTO: 'BEB-01', 
+                NOMBRE: 'Jarra de Limonada', 
+                CATEGORIA: 'BEBIDAS', 
+                PRECIO: 12.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Jarra completa (aprox. 1 Litro)',
+                DESCRIPCION: 'Preparada al instante con limones frescos y azúcar al punto.',
+                URL_IMAGEN: './img/PLATOS/limonada.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'BEB-02', 
+                NOMBRE: '1/2 Jarra de Limonada', 
+                CATEGORIA: 'BEBIDAS', 
+                PRECIO: 7.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Media jarra (aprox. 500ml)',
+                DESCRIPCION: 'Limonada natural clásica en presentación de media jarra.',
+                URL_IMAGEN: './img/PLATOS/limonada.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'BEB-03', 
+                NOMBRE: 'Jarra de Chicha Morada', 
+                CATEGORIA: 'BEBIDAS', 
+                PRECIO: 14.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Jarra completa (aprox. 1 Litro)',
+                DESCRIPCION: 'Hervida con maíz morado cusqueño, piña, manzana, canela y clavo.',
+                URL_IMAGEN: './img/PLATOS/chichaMorada.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'BEB-04', 
+                NOMBRE: '1/2 Jarra de Chicha Morada', 
+                CATEGORIA: 'BEBIDAS', 
+                PRECIO: 8.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Media jarra (aprox. 500ml)',
+                DESCRIPCION: 'Chicha morada casera en presentación de media jarra.',
+                URL_IMAGEN: './img/PLATOS/chichaMorada.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'BEB-05', 
+                NOMBRE: 'Jarra de Maracuyá', 
+                CATEGORIA: 'BEBIDAS', 
+                PRECIO: 14.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Jarra completa (aprox. 1 Litro)',
+                DESCRIPCION: 'Pura fruta de la pasión bien fría, refrescante y aromática.',
+                URL_IMAGEN: './img/PLATOS/maracuya.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'BEB-06', 
+                NOMBRE: '1/2 Jarra de Maracuyá', 
+                CATEGORIA: 'BEBIDAS', 
+                PRECIO: 8.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Media jarra (aprox. 500ml)',
+                DESCRIPCION: 'Jugo de maracuyá refrescante en presentación de media jarra.',
+                URL_IMAGEN: './img/PLATOS/maracuya.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'BEB-07', 
+                NOMBRE: 'Limonada Frozen', 
+                CATEGORIA: 'BEBIDAS', 
+                PRECIO: 10.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Jarra frozen frappeada',
+                DESCRIPCION: 'Refrescante limonada frappeada al punto de nieve con un toque de hierbabuena opcional.',
+                URL_IMAGEN: './img/PLATOS/limonada.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'BEB-08', 
+                NOMBRE: 'Vaso de Chicha Morada', 
+                CATEGORIA: 'BEBIDAS', 
+                PRECIO: 3.50, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Vaso helado',
+                DESCRIPCION: 'Vaso personal de chicha morada natural de la casa.',
+                URL_IMAGEN: './img/PLATOS/chichaVaso.jpg' 
+            },
+
+            // 7. COCTELES Y VINOS
+            { 
+                ID_PRODUCTO: 'TRAG-01', 
+                NOMBRE: 'Pisco Sour', 
+                CATEGORIA: 'COCTELES Y VINOS', 
+                PRECIO: 16.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Pisco quebranta, limón, jarabe, clara y amargo de angostura',
+                DESCRIPCION: 'El cóctel bandera del Perú batido con espuma cremosa.',
+                URL_IMAGEN: './img/PLATOS/piscoS.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'TRAG-02', 
+                NOMBRE: 'Algarrobina', 
+                CATEGORIA: 'COCTELES Y VINOS', 
+                PRECIO: 16.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Pisco, algarrobina, leche evaporada y canela',
+                DESCRIPCION: 'Dulce, cremoso y tradicional trago peruano.',
+                URL_IMAGEN: './img/PLATOS/algarrobina.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'TRAG-03', 
+                NOMBRE: 'Daiquiri de Durazno', 
+                CATEGORIA: 'COCTELES Y VINOS', 
+                PRECIO: 14.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Ron blanco, durazno y hielo frappe',
+                DESCRIPCION: 'Cóctel frutal suave y dulce ideal para tardes cálidas.',
+                URL_IMAGEN: './img/PLATOS/durazno.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'TRAG-04', 
+                NOMBRE: 'Daiquiri de Limón', 
+                CATEGORIA: 'COCTELES Y VINOS', 
+                PRECIO: 13.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Ron y limón al hielo',
+                DESCRIPCION: 'Clásico daiquiri cítrico y refrescante.',
+                URL_IMAGEN: './img/PLATOS/limon.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'TRAG-05', 
+                NOMBRE: 'Piña Colada', 
+                CATEGORIA: 'COCTELES Y VINOS', 
+                PRECIO: 15.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Ron, piña y crema de coco',
+                DESCRIPCION: 'Cremoso cóctel dulce caribeño.',
+                URL_IMAGEN: './img/PLATOS/pina.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'TRAG-06', 
+                NOMBRE: 'Cuba Libre', 
+                CATEGORIA: 'COCTELES Y VINOS', 
+                PRECIO: 13.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Ron, Coca Cola y limón',
+                DESCRIPCION: 'El trago clásico con hielo en vaso largo.',
+                URL_IMAGEN: './img/PLATOS/cuba.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'TRAG-07', 
+                NOMBRE: 'Mojito', 
+                CATEGORIA: 'COCTELES Y VINOS', 
+                PRECIO: 15.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Ron blanco, hierbabuena y soda',
+                DESCRIPCION: 'Aromático, fresco y burbujeante.',
+                URL_IMAGEN: './img/PLATOS/mojito.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'TRAG-08', 
+                NOMBRE: 'Machu Picchu', 
+                CATEGORIA: 'COCTELES Y VINOS', 
+                PRECIO: 16.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Pisco, menta, naranja y granadina',
+                DESCRIPCION: 'Trago tricolor emblemático del Perú.',
+                URL_IMAGEN: './img/PLATOS/mp.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'TRAG-09', 
+                NOMBRE: 'Pantera Rosa', 
+                CATEGORIA: 'COCTELES Y VINOS', 
+                PRECIO: 15.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Cóctel frutal dulce',
+                DESCRIPCION: 'Suave y cremoso cóctel rosa favorito para brindar.',
+                URL_IMAGEN: './img/PLATOS/pr.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'TRAG-10', 
+                NOMBRE: 'Receta de Amor', 
+                CATEGORIA: 'COCTELES Y VINOS', 
+                PRECIO: 15.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Creación de la casa',
+                DESCRIPCION: 'Cóctel especial con notas dulces y tropicales.',
+                URL_IMAGEN: './img/PLATOS/ra.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'TRAG-11', 
+                NOMBRE: 'Jarra de Sangría', 
+                CATEGORIA: 'COCTELES Y VINOS', 
+                PRECIO: 25.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Vino tinto y frutas picadas',
+                DESCRIPCION: 'Jarra completa de refrescante sangría artesanal.',
+                URL_IMAGEN: './img/PLATOS/sangria.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'TRAG-12', 
+                NOMBRE: '1/2 Jarra de Sangría', 
+                CATEGORIA: 'COCTELES Y VINOS', 
+                PRECIO: 12.50, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Media jarra con frutas',
+                DESCRIPCION: 'Media jarra de sangría preparada al instante.',
+                URL_IMAGEN: './img/PLATOS/sangria2.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'TRAG-13', 
+                NOMBRE: 'Botella de Vino', 
+                CATEGORIA: 'COCTELES Y VINOS', 
+                PRECIO: 38.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Botella 750ml a elección',
+                DESCRIPCION: 'Vino tinto o semiseco ideal para maridar con carnes y brasas.',
+                URL_IMAGEN: './img/PLATOS/vino.jpg' 
+            },
+
+            // 8. PORCIONES Y ENSALADAS
+            { 
+                ID_PRODUCTO: 'PORC-01', 
+                NOMBRE: 'Ensalada Simple', 
+                CATEGORIA: 'PORCIONES Y ENSALADAS', 
+                PRECIO: 6.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Lechuga, tomate y pepino con vinagreta',
+                DESCRIPCION: 'Fresca ensalada clásica de la casa con vinagreta artesanal.',
+                URL_IMAGEN: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600' 
+            },
+            { 
+                ID_PRODUCTO: 'PORC-02', 
+                NOMBRE: 'Ensalada Especial', 
+                CATEGORIA: 'PORCIONES Y ENSALADAS', 
+                PRECIO: 10.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Palta, betarraga, zanahoria, choclo y vegetales frescos',
+                DESCRIPCION: 'Generosa ensalada con palta cremosa y vegetales cocidos y frescos.',
+                URL_IMAGEN: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600' 
+            },
+            { 
+                ID_PRODUCTO: 'PORC-03', 
+                NOMBRE: 'Mixta Especial', 
+                CATEGORIA: 'PORCIONES Y ENSALADAS', 
+                PRECIO: 12.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Variedad de verduras frescas, cocidas y queso fresco',
+                DESCRIPCION: 'Gran plato de ensalada surtida para acompañar cualquier plato fuerte.',
+                URL_IMAGEN: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600' 
+            },
+            { 
+                ID_PRODUCTO: 'PORC-04', 
+                NOMBRE: 'Porción de Arroz Chaufa', 
+                CATEGORIA: 'PORCIONES Y ENSALADAS', 
+                PRECIO: 7.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Porción personal completa',
+                DESCRIPCION: 'Arroz chaufa peruano con cebollita china, huevo y sazón oriental.',
+                URL_IMAGEN: './img/PLATOS/chaufa.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PORC-05', 
+                NOMBRE: '1/2 Porción de Arroz Chaufa', 
+                CATEGORIA: 'PORCIONES Y ENSALADAS', 
+                PRECIO: 4.50, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Media porción de guarnición',
+                DESCRIPCION: 'Porción justa de arroz chaufa para complementar tu plato.',
+                URL_IMAGEN: './img/PLATOS/chaufa.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PORC-06', 
+                NOMBRE: 'Porción de Papas Fritas', 
+                CATEGORIA: 'PORCIONES Y ENSALADAS', 
+                PRECIO: 7.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Canasta personal de papas fritas',
+                DESCRIPCION: 'Papas peruanas seleccionadas, crujientes por fuera y suaves por dentro.',
+                URL_IMAGEN: './img/PLATOS/papa.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PORC-07', 
+                NOMBRE: '1/2 Porción de Papas Fritas', 
+                CATEGORIA: 'PORCIONES Y ENSALADAS', 
+                PRECIO: 4.50, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Media canasta de papas',
+                DESCRIPCION: 'Media ración de papas crocantes para picar.',
+                URL_IMAGEN: './img/PLATOS/papa.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PORC-08', 
+                NOMBRE: 'Porción de Salchicha', 
+                CATEGORIA: 'PORCIONES Y ENSALADAS', 
+                PRECIO: 6.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Salchichas en rodajas doradas',
+                DESCRIPCION: 'Rodajas de salchicha parrillera doradas para acompañar o añadir.',
+                URL_IMAGEN: './img/PLATOS/salchicha.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'PORC-09', 
+                NOMBRE: 'Aguadito Especial', 
+                CATEGORIA: 'PORCIONES Y ENSALADAS', 
+                PRECIO: 5.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Tazón caliente reconfortante',
+                DESCRIPCION: 'Tradicional aguadito con hierbas aromáticas y concentrado de sabor.',
+                URL_IMAGEN: './img/PLATOS/aguadito.jpg' 
+            },
+
+            // 9. COMBOS Y PROMOCIONES
+            { 
+                ID_PRODUCTO: 'COMB-01', 
+                NOMBRE: 'Parrilla Especial + Botella de Vino', 
+                CATEGORIA: 'COMBOS Y PROMOCIONES', 
+                PRECIO: 109.90, 
+                ESTADO: 'Activo', 
+                INCLUYE: 'Parrillada Especial familiar + 1 Botella de Vino',
+                DESCRIPCION: 'Gran Parrillada Especial con todos los cortes de carne y achurados, papas, ensaladas y una botella de vino para celebrar.',
+                URL_IMAGEN: './img/PLATOS/parrillaEspecial.jpg' 
+            },
+            { 
+                ID_PRODUCTO: 'COMB-02', 
+                NOMBRE: 'Pollo Entero + Jarra de Maracuyá o Limonada', 
+                CATEGORIA: 'COMBOS Y PROMOCIONES', 
+                PRECIO: 95.00, 
+                ESTADO: 'Activo', 
+                INCLUYE: '1 Pollo a la brasa + Papas + Ensalada + 1 Jarra (1L)',
+                DESCRIPCION: '1 Pollo entero con papas familiares y ensalada, acompañado de una jarra de refresco natural a elegir.',
+                URL_IMAGEN: './img/PLATOS/PolloEntero.jpg' 
+            }
+        ];
+
+        // Control de Pantalla de Bienvenida (Splash Screen)
+        let splashClosed = false;
+        function closeSplashScreen() {
+            if (splashClosed) return;
+            splashClosed = true;
+            const splash = document.getElementById('welcomeSplash');
+            if (splash) {
+                splash.classList.add('fade-out');
+                setTimeout(() => {
+                    if (splash && splash.parentNode) {
+                        splash.parentNode.removeChild(splash);
+                    }
+                }, 650);
+            }
+        }
+        setTimeout(closeSplashScreen, 2200);
+
+        // Control Tema (Dark / Light)
+        const themeBtn = document.getElementById('themeToggleBtn');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('dayana_theme') || 'light';
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+        }
+
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('dayana_theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            themeIcon.className = (theme === 'dark') ? 'fas fa-sun text-warning' : 'fas fa-moon';
+        }
+
+        // Imagen de reserva SVG ultraligera y segura (no satura red, 100% offline)
+        const DEFAULT_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250' width='400' height='250'%3E%3Crect width='400' height='250' fill='%231a1a24'/%3E%3Ctext x='50%25' y='45%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='38'%3E🍗%3C/text%3E%3Ctext x='50%25' y='68%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='600' font-size='14' fill='%23FF6B35'%3EPoller%C3%ADa Dayana%3C/text%3E%3C/svg%3E";
+
+        // Inicializador del carrusel hero
+        function initHeroCarousel() {
+            const carouselEl = document.getElementById('heroCarousel');
+            if (carouselEl && typeof bootstrap !== 'undefined') {
+                const heroCarousel = new bootstrap.Carousel(carouselEl, {
+                    interval: 3500,
+                    ride: 'carousel',
+                    pause: false, // NO se pausa al pasar el mouse
+                    wrap: true
+                });
+                heroCarousel.cycle();
+            }
+        }
+
+        // Carga de productos
+        function fetchProducts() {
+            return new Promise((resolve, reject) => {
+                if (IS_DEMO_MODE) {
+                    resolve(DEMO_PRODUCTS);
+                } else {
+                    google.script.run
+                        .withSuccessHandler(resolve)
+                        .withFailureHandler(reject)
+                        .getProductos();
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initHeroCarousel();
+            loadProducts();
+            document.getElementById('searchProducts').addEventListener('input', filterProducts);
+            
+            const jokeModalEl = document.getElementById('modalJoke');
+            if (jokeModalEl) {
+                jokeModalEl.addEventListener('hidden.bs.modal', stopJokeVideo);
+            }
+        });
+
+        function loadProducts() {
+            fetchProducts()
+                .then(products => {
+                    hideLoading();
+                    allProducts = products;
+                    renderProducts(products);
+                    renderCategories(products);
+                })
+                .catch(err => {
+                    hideLoading();
+                    console.error("Error al cargar carta:", err);
+                    allProducts = DEMO_PRODUCTS;
+                    renderProducts(DEMO_PRODUCTS);
+                    renderCategories(DEMO_PRODUCTS);
+                });
+        }
+
+        function renderProducts(products) {
+            const grid = document.getElementById('menuGrid');
+            const activos = products.filter(p => p.ESTADO === 'Activo');
+
+            if (activos.length === 0) {
+                grid.innerHTML = '<div class="text-center text-muted py-5 col-12">No hay platos disponibles en esta categoría.</div>';
+                return;
+            }
+
+            let html = '';
+            activos.forEach(p => {
+                const img = p.URL_IMAGEN || DEFAULT_IMG;
+                const desc = p.DESCRIPCION || 'Exquisito plato preparado al momento con los mejores ingredientes de la casa.';
+
+                html += `
+                    <article class="dish-card animate__animated animate__fadeIn" onclick="openDishDetail('${p.ID_PRODUCTO}')">
+                        <div class="dish-img-wrapper">
+                            <span class="dish-badge">${p.CATEGORIA}</span>
+                            <img src="${img}" alt="${p.NOMBRE}" class="dish-img" loading="lazy" onerror="this.onerror=null; this.src=DEFAULT_IMG;">
+                        </div>
+                        <div class="dish-body">
+                            <div>
+                                <h3 class="dish-title">${p.NOMBRE}</h3>
+                                <p class="dish-desc">${desc}</p>
+                            </div>
+                            <div class="dish-footer">
+                                <span class="dish-price">S/ ${Number(p.PRECIO).toFixed(2)}</span>
+                                <span class="dish-view-btn"><i class="fas fa-eye"></i> Ver detalle</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+
+            grid.innerHTML = html;
+        }
+
+        function renderCategories(products) {
+            const tabs = document.getElementById('categoryTabs');
+            
+            let html = '';
+            CATEGORY_ORDER.forEach(c => {
+                const label = (c === 'all') ? 'Todos los platos' : c;
+                html += `<button class="category-tab ${c === 'all' ? 'active' : ''}" data-category="${c}" onclick="selectCategory(this, '${c}')">${label}</button>`;
+            });
+            tabs.innerHTML = html;
+        }
+
+        function selectCategory(button, category) {
+            document.querySelectorAll('.category-tab').forEach(b => b.classList.remove('active'));
+            button.classList.add('active');
+
+            if (category === 'all') {
+                renderProducts(allProducts);
+            } else {
+                renderProducts(allProducts.filter(p => p.CATEGORIA === category));
+            }
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('searchProducts').value.toLowerCase().trim();
+            const filtered = allProducts.filter(p => 
+                p.NOMBRE.toLowerCase().includes(query) || 
+                p.CATEGORIA.toLowerCase().includes(query)
+            );
+            renderProducts(filtered);
+        }
+
+        function openDishDetail(productId) {
+            const prod = allProducts.find(p => p.ID_PRODUCTO === productId);
+            if (!prod) return;
+
+            const modalImg = document.getElementById('modalImg');
+            modalImg.onerror = function() {
+                this.onerror = null;
+                this.src = DEFAULT_IMG;
+            };
+            modalImg.src = prod.URL_IMAGEN || DEFAULT_IMG;
+
+            document.getElementById('modalTitle').textContent = prod.NOMBRE;
+            document.getElementById('modalCategory').textContent = prod.CATEGORIA;
+            document.getElementById('modalPrice').textContent = `S/ ${Number(prod.PRECIO).toFixed(2)}`;
+            document.getElementById('modalDescription').textContent = prod.DESCRIPCION || 'Preparado con nuestra receta tradicional.';
+
+            const pillsContainer = document.getElementById('modalPills');
+            if (prod.INCLUYE) {
+                pillsContainer.innerHTML = `<span class="dish-feature-pill"><i class="fas fa-check-circle text-success"></i> ${prod.INCLUYE}</span>`;
+            } else {
+                pillsContainer.innerHTML = '';
+            }
+
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalDish')).show();
+        }
+
+        function triggerJokeOrder() {
+            const dishModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('modalDish'));
+            dishModal.hide();
+
+            const jokeModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('modalJoke'));
+            jokeModal.show();
+
+            const video = document.getElementById('jokeVideo');
+            if (video) {
+                video.currentTime = 0;
+                video.muted = false;
+                video.volume = 1.0;
+                setTimeout(() => {
+                    const playPromise = video.play();
+                    if (playPromise !== undefined) {
+                        playPromise.catch(err => {
+                            console.log("Autoplay con audio requiere interacción:", err);
+                            video.muted = true;
+                            video.play();
+                        });
+                    }
+                }, 200);
+            }
+        }
+
+        function stopJokeVideo() {
+            const video = document.getElementById('jokeVideo');
+            if (video) {
+                video.pause();
+                video.currentTime = 0;
+            }
+        }
+
+        function openPaymentsModal() {
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalPayments')).show();
+        }
+
+        function openOrderInfoModal() {
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalOrderInfo')).show();
+        }
+
+        function showLoading() {
+            const el = document.getElementById('loadingOverlay');
+            if (el) el.style.display = 'flex';
+        }
+        function hideLoading() {
+            const el = document.getElementById('loadingOverlay');
+            if (el) el.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
