@@ -316,21 +316,38 @@
         .dish-img-wrapper {
             position: relative;
             width: 100%;
-            height: 210px;
-            background-color: #1a1a24;
+            height: 225px;
+            background: #14151e;
             overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .dish-img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
-            transition: transform 0.4s ease;
+            transition: transform 0.35s ease;
+        }
+
+        .dish-img.dish-img-zoom {
+            object-fit: cover;
+            transform: scale(1.06);
+        }
+
+        .dish-img.dish-img-zoom.is-portrait {
+            object-fit: contain;
+            transform: none;
         }
 
         .dish-card:hover .dish-img {
-            transform: scale(1.05);
+            transform: scale(1.02);
+        }
+
+        .dish-card:hover .dish-img.dish-img-zoom {
+            transform: scale(1.1);
         }
 
         .dish-badge {
@@ -340,11 +357,54 @@
             background: rgba(18, 18, 30, 0.85);
             backdrop-filter: blur(4px);
             color: white;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 600;
             padding: 3px 10px;
             border-radius: 20px;
             z-index: 2;
+        }
+
+        .dish-badge-new {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            padding: 3px 9px;
+            border-radius: 20px;
+            z-index: 2;
+            box-shadow: 0 3px 10px rgba(239, 68, 68, 0.4);
+        }
+
+        .dish-cortesia {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #d97706;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            padding: 2px 8px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        [data-bs-theme="dark"] .dish-cortesia {
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.14);
+        }
+
+        .dish-price-sub {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.1;
         }
 
         .dish-body {
@@ -485,10 +545,11 @@
 
         .modal-dish-img {
             width: 100%;
-            height: 280px;
-            object-fit: cover;
+            height: auto;
+            max-height: 320px;
+            object-fit: contain;
             object-position: center;
-            background-color: #1a1a24;
+            background-color: #14151e;
         }
 
         .dish-feature-pill {
@@ -563,28 +624,6 @@
         #modalCategory {
             background-color: var(--primary-color) !important;
             color: #ffffff !important;
-        }
-
-        /* Video Broma Limpio (Sin barras ni controles de reproducción) */
-        #jokeVideo {
-            outline: none !important;
-            border: none !important;
-            pointer-events: none !important;
-            user-select: none !important;
-            -webkit-user-select: none;
-        }
-        #jokeVideo::-webkit-media-controls,
-        #jokeVideo::-webkit-media-controls-enclosure,
-        #jokeVideo::-webkit-media-controls-panel,
-        #jokeVideo::-webkit-media-controls-play-button,
-        #jokeVideo::-webkit-media-controls-timeline,
-        #jokeVideo::-webkit-media-controls-current-time-display,
-        #jokeVideo::-webkit-media-controls-time-remaining-display,
-        #jokeVideo::-webkit-media-controls-mute-button,
-        #jokeVideo::-webkit-media-controls-volume-slider {
-            display: none !important;
-            -webkit-appearance: none !important;
-            opacity: 0 !important;
         }
 
         /* Firma de Autor Discreta */
@@ -825,7 +864,7 @@
 
         <!-- Firma de Autor Discreta -->
         <footer class="text-center">
-            <p class="author-watermark">desarrollado por yeison</p>
+            <p class="author-watermark">desarrollado por yeison </p>
         </footer>
     </main>
 
@@ -866,39 +905,10 @@
                     <div id="modalPills" class="mb-3"></div>
                     <p class="text-muted small" id="modalDescription">Descripción detallada del plato.</p>
                     <div class="mt-4 pt-3 border-top">
-                        <button class="btn btn-primary w-100 rounded-pill py-2.5 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" onclick="triggerJokeOrder()" style="background-color: #FF6B35; border: none; font-size: 1.05rem;">
+                        <button class="btn btn-primary w-100 rounded-pill py-2.5 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" onclick="openOrderFromDish()" style="background-color: #FF6B35; border: none; font-size: 1.05rem;">
                             <i class="fas fa-bell"></i> Pedir plato
                         </button>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Broma Pedir Plato -->
-    <div class="modal fade" id="modalJoke" tabindex="-1" data-bs-backdrop="static" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content overflow-hidden border-0 shadow-lg rounded-4 text-center">
-                <div class="modal-header border-0 pb-0 justify-content-end">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" onclick="stopJokeVideo()"></button>
-                </div>
-                <div class="modal-body px-3 pt-0 pb-4">
-                    <div class="badge bg-danger px-3 py-2 rounded-pill fs-6 mb-2 animate__animated animate__bounceIn">
-                        <i class="fas fa-exclamation-triangle me-1"></i> ¡ALTO AHÍ! 😂
-                    </div>
-                    <h4 class="fw-bold mb-3" style="color: var(--text-main);">¡Paga primero en caja! 🍗🏃‍♂️</h4>
-                    
-                    <div class="rounded-4 overflow-hidden shadow-sm bg-black mb-3 position-relative mx-auto" style="width: 100%; max-width: 420px; height: 330px; display: flex; justify-content: center; align-items: center; overflow: hidden;">
-                        <video id="jokeVideo" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.85); transform-origin: center center; pointer-events: none;">
-                            <source src="img/broma.mp4" type="video/mp4">
-                            Tu navegador no soporta video.
-                        </video>
-                    </div>
-
-                    <p class="text-muted small mb-3">En Pollería Dayana primero se pide y se cancela en caja antes del consumo 😉</p>
-                    <button class="btn btn-primary w-100 rounded-pill py-2.5 fw-bold shadow-sm" data-bs-dismiss="modal" onclick="stopJokeVideo()" style="background-color: #FF6B35; border: none; font-size: 1rem;">
-                        ¡Ya entendí, voy a la caja! 🏃💨
-                    </button>
                 </div>
             </div>
         </div>
@@ -999,755 +1009,1124 @@
         // ============ ORDEN EXACTO DE CATEGORÍAS ============
         const CATEGORY_ORDER = [
             'all',
+            'COMBOS Y BROASTER',
             'POLLOS A LA BRASA',
-            'PARRILLAS',
-            'PARRILLAS FAMILIARES',
+            'PIQUEOS Y ALITAS',
+            'PARRILLAS PERSONALES',
             'CARNES Y PECHUGAS',
-            'HELADOS Y POSTRES',
-            'BEBIDAS',
-            'COCTELES Y VINOS',
-            'PORCIONES Y ENSALADAS',
-            'COMBOS Y PROMOCIONES'
+            'PARRILLAS FAMILIARES',
+            'ENSALADAS Y GUARNICIONES',
+            'POSTRES',
+            'BEBIDAS Y GASEOSAS',
+            'BARRA Y CÓCTELES'
         ];
 
-        // ============ CARTA COMPLETA POLLERÍA DAYANA ============
+        // ============ CARTA COMPLETA POLLERÍA DAYANA (NUEVA PRESENTACIÓN) ============
         const DEMO_PRODUCTS = [
-            // 1. POLLOS A LA BRASA
-            { 
-                ID_PRODUCTO: 'BRASA-01', 
-                NOMBRE: 'Pollo Entero', 
-                CATEGORIA: 'POLLOS A LA BRASA', 
-                PRECIO: 90.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Dos canastas de papas familiares + Ensalada + Cremas + Arroz chaufa',
-                DESCRIPCION: 'Pollo entero horneado al carbón con la sazón tradicional Dayana. Acompañado de papas fritas familiares, ensalada y salsas.',
-                URL_IMAGEN: './img/PLATOS/PolloEntero.jpg' 
+            // 1. COMBOS Y BROASTER
+            {
+                ID_PRODUCTO: 'COMB-01',
+                NOMBRE: 'Combo Familiar "Dayana"',
+                CATEGORIA: 'COMBOS Y BROASTER',
+                PRECIO: 99.90,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                NO_ZOOM: true,
+                INCLUYE: 'Pollo entero + 2 porciones de helado (1 bola) + Gaseosa Inca Kola 1 LT + 02 porciones de papas + 01 ensalada',
+                CORTESIA: '01 porción de chaufa + Aguadito',
+                DESCRIPCION: '¡La mejor combinación para compartir en familia! Pollo entero a la brasa con helados, gaseosa Inca Kola de 1 litro y guarniciones completas.',
+                URL_IMAGEN: './img/PLATOS/comboFamiliarDayana.jpg'
             },
-            { 
-                ID_PRODUCTO: 'BRASA-02', 
-                NOMBRE: 'Medio Pollo', 
-                CATEGORIA: 'POLLOS A LA BRASA', 
-                PRECIO: 45.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Una canasta de papas familiares + Ensalada + Cremas + Arroz chaufa',
-                DESCRIPCION: 'Medio pollo jugoso al carbón, porción de papas fritas, ensalada clásica y todas las cremas de la casa.',
-                URL_IMAGEN: './img/PLATOS/medioPollo.jpg' 
+            {
+                ID_PRODUCTO: 'COMB-02',
+                NOMBRE: 'Pollo Broaster',
+                CATEGORIA: 'COMBOS Y BROASTER',
+                PRECIO: 16.90,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                NO_ZOOM: true,
+                INCLUYE: 'Pollo broaster crocante + Arroz chaufa + Papas fritas + Cremas al gusto',
+                DESCRIPCION: 'Pollo broaster acompañado de arroz chaufa, papas fritas y cremas al gusto. ¡Para compartir o para ti solito!',
+                URL_IMAGEN: './img/PLATOS/polloBroaster.jpg'
             },
-            { 
-                ID_PRODUCTO: 'BRASA-03', 
-                NOMBRE: '1/4 de Pollo', 
-                CATEGORIA: 'POLLOS A LA BRASA', 
-                PRECIO: 23.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Papas fritas + Ensalada + Cremas + Arroz chaufa',
-                DESCRIPCION: 'Pechuga o pierna con papas fritas crocantes, ensalada fresca y cremas polleras artesanales.',
-                URL_IMAGEN: './img/PLATOS/cuartoPollo.jpg' 
+            {
+                ID_PRODUCTO: 'COMB-03',
+                NOMBRE: 'Nuggets de Pollo',
+                CATEGORIA: 'COMBOS Y BROASTER',
+                PRECIO: 15.90,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                NO_ZOOM: true,
+                INCLUYE: '06 piezas de nuggets de pollo + Papas fritas + Ensalada + Frugo',
+                DESCRIPCION: '06 piezas de nuggets de pollo crocantes, servidos con papas fritas, ensalada fresca y un Frugo.',
+                URL_IMAGEN: './img/PLATOS/nuggetsPollo.jpg'
             },
-            { 
-                ID_PRODUCTO: 'BRASA-04', 
-                NOMBRE: '1/8 de Pollo', 
-                CATEGORIA: 'POLLOS A LA BRASA', 
-                PRECIO: 13.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Papas fritas + Ensalada + Cremas + Arroz chaufa',
-                DESCRIPCION: 'Porción personal ideal para almuerzo ligero o niños, servido con papas crocantes y ensalada.',
-                URL_IMAGEN: './img/PLATOS/octavo.jpg' 
+            {
+                ID_PRODUCTO: 'COMB-04',
+                NOMBRE: 'Hamburguesa a la Parrilla (Carne)',
+                CATEGORIA: 'COMBOS Y BROASTER',
+                PRECIO: 21.90,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                NO_ZOOM: true,
+                INCLUYE: 'Hamburguesa de carne a la parrilla + Queso + Tomate + Cebolla morada + Lechuga + Mayonesa',
+                DESCRIPCION: 'Jugosa y dorada carne a la parrilla con queso fundido, tomate, cebolla morada, lechuga fresca y mayonesa.',
+                URL_IMAGEN: './img/PLATOS/hamburguesaParrilla.jpg'
             },
-            { 
-                ID_PRODUCTO: 'BRASA-05', 
-                NOMBRE: 'Salchipapa', 
-                CATEGORIA: 'POLLOS A LA BRASA', 
-                PRECIO: 10.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Papas fritas + Salchicha + Cremas ',
-                DESCRIPCION: 'Papas fritas crujientes doradas al momento con salchichas ahumadas y todas las cremas.',
-                URL_IMAGEN: './img/PLATOS/salchipapa.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'BRASA-06', 
-                NOMBRE: 'Salchipollo', 
-                CATEGORIA: 'POLLOS A LA BRASA', 
-                PRECIO: 18.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Papas fritas + Salchicha + Pollo a la brasa + Cremas',
-                DESCRIPCION: 'Generosa porción de papas crocantes con trozos de pollo a la brasa deshilachado y salchicha.',
-                URL_IMAGEN: './img/PLATOS/Salchipollo.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'BRASA-07', 
-                NOMBRE: 'Chaufa Brasa', 
-                CATEGORIA: 'POLLOS A LA BRASA', 
-                PRECIO: 18.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Arroz chaufa + Pollo a la brasa deshilachado',
-                DESCRIPCION: 'Arroz chaufa salteado al wok con trozos seleccionados de nuestro jugoso pollo a la brasa.',
-                URL_IMAGEN: './img/PLATOS/chaufaBrasa.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'BRASA-08', 
-                NOMBRE: '1/8 de Pollo Puro Arroz', 
-                CATEGORIA: 'POLLOS A LA BRASA', 
-                PRECIO: 13.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: '1/8 de pollo + Puro arroz chaufa',
-                DESCRIPCION: 'Un octavo de pollo a la brasa servido exclusivamente sobre una generosa porción de arroz chaufa.',
-                URL_IMAGEN: './img/PLATOS/octavo.jpg' 
+            {
+                ID_PRODUCTO: 'COMB-05',
+                NOMBRE: 'Hamburguesa a la Parrilla (Pollo)',
+                CATEGORIA: 'COMBOS Y BROASTER',
+                PRECIO: 19.90,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                NO_ZOOM: true,
+                INCLUYE: 'Hamburguesa de pollo a la parrilla + Queso + Tomate + Cebolla morada + Lechuga + Mayonesa',
+                DESCRIPCION: 'Pechuga de pollo dorada a la parrilla con queso fundido, tomate, cebolla morada, lechuga fresca y mayonesa.',
+                URL_IMAGEN: './img/PLATOS/hamburguesaParrilla.jpg'
             },
 
-            // 2. PARRILLAS
-            { 
-                ID_PRODUCTO: 'PARR-01', 
-                NOMBRE: 'Piqueo Especial + 2 Aperitivos', 
-                CATEGORIA: 'PARRILLAS', 
-                PRECIO: 69.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Piqueo variado a la parrilla + 2 Aperitivos de cortesía',
-                DESCRIPCION: 'Combinación parrillera con anticuchos, mollejas, chorizo, papas andinas y ensalada más dos copas de aperitivo.',
-                URL_IMAGEN: './img/PLATOS/piqueo.jpg' 
+            // 2. POLLOS A LA BRASA Y MÁS
+            {
+                ID_PRODUCTO: 'BRASA-01',
+                NOMBRE: '1/8 Pollo a la Brasa',
+                CATEGORIA: 'POLLOS A LA BRASA',
+                PRECIO: 13.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Papas fritas + Ensalada + Cremas',
+                CORTESIA: 'Arroz chaufa + Aguadito al gusto',
+                DESCRIPCION: 'Porción personal de 1/8 de pollo al carbón con papas fritas, ensalada y cremas de la casa.',
+                URL_IMAGEN: './img/PLATOS/octavo.webp'
             },
-            { 
-                ID_PRODUCTO: 'PARR-02', 
-                NOMBRE: 'Brasa Extremo', 
-                CATEGORIA: 'PARRILLAS', 
-                PRECIO: 37.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: '1/4 de pollo a la brasa + Anticucho + Mollejas + Papas andinas y Ensalada',
-                DESCRIPCION: 'La máxima combinación de la casa: pollo a la brasa con lo mejor de los achurados a la parrilla.',
-                URL_IMAGEN: './img/PLATOS/BrasaExtremo.jpg' 
+            {
+                ID_PRODUCTO: 'BRASA-02',
+                NOMBRE: '1/4 Pollo a la Brasa',
+                CATEGORIA: 'POLLOS A LA BRASA',
+                PRECIO: 23.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Papas fritas + Ensalada + Cremas',
+                CORTESIA: 'Arroz chaufa + Aguadito al gusto',
+                DESCRIPCION: 'Clásico 1/4 de pollo a la brasa (pecho o pierna) con papas fritas crocantes, ensalada fresca y cremas.',
+                URL_IMAGEN: './img/PLATOS/cuartoPollo.webp'
             },
-            { 
-                ID_PRODUCTO: 'PARR-03', 
-                NOMBRE: 'Brasa a lo Pobre', 
-                CATEGORIA: 'PARRILLAS', 
-                PRECIO: 25.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: '1/4 de pollo + Huevo frito + Plátano frito + Papas y Arroz',
-                DESCRIPCION: 'Clásico cuarto de pollo servido con plátanos dorados, huevos montados y papas fritas.',
-                URL_IMAGEN: './img/PLATOS/brasaPobre.jpg' 
+            {
+                ID_PRODUCTO: 'BRASA-03',
+                NOMBRE: '1/2 Pollo a la Brasa',
+                CATEGORIA: 'POLLOS A LA BRASA',
+                PRECIO: 45.00,
+                ESTADO: 'Activo',
+                INCLUYE: '1/2 porción de papas fritas + 1/2 porción de ensalada + Cremas',
+                CORTESIA: '1/2 Arroz chaufa + Aguadito al gusto',
+                DESCRIPCION: 'Medio pollo jugoso horneado al carbón acompañado de media porción de papas fritas, ensalada y cremas.',
+                URL_IMAGEN: './img/PLATOS/medioPollo.webp'
             },
-            { 
-                ID_PRODUCTO: 'PARR-04', 
-                NOMBRE: 'Champiñones a la Parrilla', 
-                CATEGORIA: 'PARRILLAS', 
-                PRECIO: 15.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Champiñones frescos + Papas fritas y Ensalada',
-                DESCRIPCION: 'Frescos champiñones sazonados a la parrilla con mantequilla y aromas de la casa.',
-                URL_IMAGEN: './img/PLATOS/Champinones.jpg' 
+            {
+                ID_PRODUCTO: 'BRASA-04',
+                NOMBRE: 'Pollo Entero',
+                CATEGORIA: 'POLLOS A LA BRASA',
+                PRECIO: 90.00,
+                ESTADO: 'Activo',
+                INCLUYE: '02 porciones enteras de papas fritas + 01 porción de ensalada + Cremas',
+                CORTESIA: '01 porción entera de arroz chaufa + Aguadito',
+                DESCRIPCION: 'Pollo entero horneado al carbón con la sazón tradicional Dayana, dos porciones enteras de papas fritas y ensalada.',
+                URL_IMAGEN: './img/PLATOS/PolloEntero.webp'
             },
-            { 
-                ID_PRODUCTO: 'PARR-05', 
-                NOMBRE: 'Anticucho a la Parrilla', 
-                CATEGORIA: 'PARRILLAS', 
-                PRECIO: 25.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: '2 Palos de anticucho de corazón + Papas fritas y Ensalada',
-                DESCRIPCION: 'Tiernos trozos de corazón de res marinados en ají panca y especias a la brasa.',
-                URL_IMAGEN: './img/PLATOS/piqueo.jpg' 
+            {
+                ID_PRODUCTO: 'BRASA-05',
+                NOMBRE: '1/8 de Chaufa Brasa',
+                CATEGORIA: 'POLLOS A LA BRASA',
+                PRECIO: 13.50,
+                ESTADO: 'Activo',
+                INCLUYE: '1/8 pollo a la brasa + Solo arroz chaufa + Ensalada + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: '1/8 de pollo a la brasa servido con arroz chaufa al wok, ensalada fresca y cremas.',
+                URL_IMAGEN: './img/PLATOS/chaufaBrasa.webp'
             },
-            { 
-                ID_PRODUCTO: 'PARR-06', 
-                NOMBRE: 'Chorizo (Acompañado con papas)', 
-                CATEGORIA: 'PARRILLAS', 
-                PRECIO: 15.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Chorizos parrilleros + Papas fritas',
-                DESCRIPCION: 'Chorizos parrilleros dorados a fuego vivo acompañados con papas fritas crocantes.',
-                URL_IMAGEN: './img/PLATOS/salchicha.jpg' 
+            {
+                ID_PRODUCTO: 'BRASA-06',
+                NOMBRE: '1/4 de Chaufa Brasa',
+                CATEGORIA: 'POLLOS A LA BRASA',
+                PRECIO: 24.00,
+                ESTADO: 'Activo',
+                INCLUYE: '1/4 pollo a la brasa + Solo arroz chaufa + Ensalada + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Generoso 1/4 de pollo a la brasa acompañado exclusivamente de arroz chaufa, ensalada y cremas.',
+                URL_IMAGEN: './img/PLATOS/chaufaBrasa.webp'
             },
-            { 
-                ID_PRODUCTO: 'PARR-07', 
-                NOMBRE: 'Mollejas a la Parrilla', 
-                CATEGORIA: 'PARRILLAS', 
-                PRECIO: 23.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Mollejas a la parrilla + Papas andinas y Ensalada',
-                DESCRIPCION: 'Deliciosas mollejas marinadas y asadas a la brasa.',
-                URL_IMAGEN: './img/PLATOS/BrasaExtremo.jpg' 
+            {
+                ID_PRODUCTO: 'BRASA-07',
+                NOMBRE: 'Salchipollo',
+                CATEGORIA: 'POLLOS A LA BRASA',
+                PRECIO: 16.00,
+                ESTADO: 'Activo',
+                INCLUYE: '1/8 pollo + Papas fritas + Porción de salchicha + Ensalada + Cremas',
+                CORTESIA: 'Arroz chaufa + Aguadito al gusto',
+                DESCRIPCION: '1/8 de pollo a la brasa con papas fritas crocantes, salchichas doradas, ensalada y cremas.',
+                URL_IMAGEN: './img/PLATOS/Salchipollo.webp'
             },
-            { 
-                ID_PRODUCTO: 'PARR-08', 
-                NOMBRE: '1/2 Mollejas a la Parrilla', 
-                CATEGORIA: 'PARRILLAS', 
-                PRECIO: 14.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Media porción de mollejas + Papas andinas y Ensalada',
-                DESCRIPCION: 'Media porción personal de mollejas tiernas a la parrilla.',
-                URL_IMAGEN: './img/PLATOS/BrasaExtremo.jpg' 
+            {
+                ID_PRODUCTO: 'BRASA-08',
+                NOMBRE: 'Brasa a lo Pobre',
+                CATEGORIA: 'POLLOS A LA BRASA',
+                PRECIO: 26.90,
+                ESTADO: 'Activo',
+                INCLUYE: '1/4 pollo + Papas fritas + Arroz chaufa + Plátano frito + Huevo frito + Ensalada + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Clásico 1/4 de pollo servido con plátano frito dulce, huevo montado, arroz chaufa, papas fritas y ensalada.',
+                URL_IMAGEN: './img/PLATOS/brasaPobre.webp'
             },
-            { 
-                ID_PRODUCTO: 'PARR-09', 
-                NOMBRE: 'Choncholí a la Parrilla', 
-                CATEGORIA: 'PARRILLAS', 
-                PRECIO: 23.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Choncholí dorado + Papas andinas y Ensalada',
-                DESCRIPCION: 'Tradicional choncholí crocante con sazón parrillera andina.',
-                URL_IMAGEN: './img/PLATOS/BrasaExtremo.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'PARR-10', 
-                NOMBRE: 'Piqueo Parrillero', 
-                CATEGORIA: 'PARRILLAS', 
-                PRECIO: 42.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Selección de cortes y embutidos + Papas y Ensalada',
-                DESCRIPCION: 'Ideal para compartir en mesa con amigos o familia mientras disfrutas.',
-                URL_IMAGEN: './img/PLATOS/piqueo.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'PARR-11', 
-                NOMBRE: 'Alitas Acevichadas', 
-                CATEGORIA: 'PARRILLAS', 
-                PRECIO: 14.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Papas andinas + Ensalada fresca',
-                DESCRIPCION: 'Alitas crujientes bañadas en nuestra salsa acevichada de autor.',
-                URL_IMAGEN: './img/PLATOS/rondaAlitas.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'PARR-12', 
-                NOMBRE: 'Alitas Tradicionales / BBQ', 
-                CATEGORIA: 'PARRILLAS', 
-                PRECIO: 14.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Papas footprints + Ensalada fresca',
-                DESCRIPCION: 'Alitas doradas glaseadas con salsa barbacoa ahumada artesanal.',
-                URL_IMAGEN: './img/PLATOS/rondaAlitas.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'PARR-13', 
-                NOMBRE: 'Alitas Buffalo', 
-                CATEGORIA: 'PARRILLAS', 
-                PRECIO: 14.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Papas andinas + Ensalada fresca',
-                DESCRIPCION: 'Alitas picantes estilo buffalo americano para paladares exigentes.',
-                URL_IMAGEN: './img/PLATOS/rondaAlitas.jpg' 
+            {
+                ID_PRODUCTO: 'BRASA-09',
+                NOMBRE: 'Salchipapas',
+                CATEGORIA: 'POLLOS A LA BRASA',
+                PRECIO: 10.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Papas fritas + Salchicha + Ensalada + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Papas fritas crujientes con salchichas doradas, ensalada y todas las cremas de la casa.',
+                URL_IMAGEN: './img/PLATOS/salchipapa.webp'
             },
 
-            // 3. PARRILLAS FAMILIARES
-            { 
-                ID_PRODUCTO: 'PFAM-01', 
-                NOMBRE: 'Parrillada Fina', 
-                CATEGORIA: 'PARRILLAS FAMILIARES', 
-                PRECIO: 89.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Cortes finos seleccionados + Canasta de papas + Ensalada grande',
-                DESCRIPCION: 'Selección de cortes tiernos de res, cerdo y pollo con papas andinas y ensalada parrillera.',
-                URL_IMAGEN: './img/PLATOS/parrillaEspecial.jpg' 
+            // 3. PIQUEOS Y ALITAS
+            {
+                ID_PRODUCTO: 'PIQ-01',
+                NOMBRE: 'Piqueo Dayana',
+                CATEGORIA: 'PIQUEOS Y ALITAS',
+                PRECIO: 39.00,
+                ESTADO: 'Activo',
+                INCLUYE: '04 brochetitas de corazón de res + 04 brochetitas de pollo + 04 yuquitas rellenas + 1/2 porción de mollejas + Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Completa bandeja parrillera con brochetas de corazón y pollo, yuquitas rellenas, mollejas, papas y ensalada con palta.',
+                URL_IMAGEN: './img/PLATOS/piqueo.webp'
             },
-            { 
-                ID_PRODUCTO: 'PFAM-02', 
-                NOMBRE: 'Parrillada Especial', 
-                CATEGORIA: 'PARRILLAS FAMILIARES', 
-                PRECIO: 99.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Carnes finas, anticuchos, chorizos, mollejas + Papas familiares y Ensalada',
-                DESCRIPCION: 'Parrilla completa familiar para 4 a 5 personas con todas las especialidades al carbón.',
-                URL_IMAGEN: './img/PLATOS/parrillaEspecial.jpg' 
+            {
+                ID_PRODUCTO: 'PIQ-02',
+                NOMBRE: 'Piqueo con Aperitivos',
+                CATEGORIA: 'PIQUEOS Y ALITAS',
+                PRECIO: 49.90,
+                ESTADO: 'Activo',
+                NO_ZOOM: true,
+                INCLUYE: '04 brochetitas de corazón de res + 04 brochetitas de pollo + 04 yuquitas rellenas + 1/2 porción de mollejas + Papas fritas + Ensalada con palta + Cremas + 2 Aperitivos',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Nuestro Piqueo Dayana servido en miniparrillero caliente acompañado de 2 aperitivos para compartir.',
+                URL_IMAGEN: './img/PLATOS/piqueoAperitivos.jpg'
             },
-            { 
-                ID_PRODUCTO: 'PFAM-03', 
-                NOMBRE: '1/2 Parrillada', 
-                CATEGORIA: 'PARRILLAS FAMILIARES', 
-                PRECIO: 54.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Porción para 2 personas + Papas y Ensalada',
-                DESCRIPCION: 'Media porción generosa de nuestra parrillada especial con guarniciones.',
-                URL_IMAGEN: './img/PLATOS/parrillaEspecial.jpg' 
+            {
+                ID_PRODUCTO: 'PIQ-03',
+                NOMBRE: 'Ronda de Alitas',
+                CATEGORIA: 'PIQUEOS Y ALITAS',
+                PRECIO: 44.90,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                NO_ZOOM: true,
+                INCLUYE: '04 alitas BBQ + 04 alitas acevichadas + 04 alitas búfalo + 04 alitas de maracuyá + Papas andinas + Ensalada + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: '16 alitas en nuestros 4 sabores estrella (BBQ, acevichadas, búfalo y maracuyá) con canasta de papas andinas y ensalada.',
+                URL_IMAGEN: './img/PROMOS/rondaAlitas.webp'
             },
-            { 
-                ID_PRODUCTO: 'PFAM-04', 
-                NOMBRE: 'Parrilla del Chef', 
-                CATEGORIA: 'PARRILLAS FAMILIARES', 
-                PRECIO: 115.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Cortes premium + Chuletas + Achurados + Papas y Ensalada gourmet',
-                DESCRIPCION: 'La obra maestra de nuestro parrillero jefe para mesas especiales.',
-                URL_IMAGEN: './img/PLATOS/chuleta.jpg' 
+            {
+                ID_PRODUCTO: 'PIQ-04',
+                NOMBRE: 'Ronda de Alitas con Aperitivos',
+                CATEGORIA: 'PIQUEOS Y ALITAS',
+                PRECIO: 54.90,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                NO_ZOOM: true,
+                INCLUYE: '04 alitas BBQ + 04 alitas acevichadas + 04 alitas búfalo + 04 alitas de maracuyá + Papas andinas + Ensalada + Cremas + 2 Aperitivos',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'La gran ronda de 16 alitas en cuatro salsas acompañada de papas andinas, ensalada, cremas y 2 aperitivos.',
+                URL_IMAGEN: './img/PROMOS/ronda_alitas.webp'
             },
-
-            // 4. CARNES Y PECHUGAS
-            { 
-                ID_PRODUCTO: 'CARN-01', 
-                NOMBRE: 'Pechuga Campesina', 
-                CATEGORIA: 'CARNES Y PECHUGAS', 
-                PRECIO: 28.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Pechuga a la parrilla + Papas fritas y Ensalada',
-                DESCRIPCION: 'Filete de pechuga jugosa a las finas hierbas con guarniciones.',
-                URL_IMAGEN: './img/PLATOS/pechugaLight.jpg' 
+            {
+                ID_PRODUCTO: 'ALI-01',
+                NOMBRE: 'Alitas BBQ x 06 und',
+                CATEGORIA: 'PIQUEOS Y ALITAS',
+                PRECIO: 17.90,
+                ESTADO: 'Activo',
+                INCLUYE: '06 alitas BBQ + Papas andinas + Ensalada + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: '06 alitas doradas glaseadas en salsa barbacoa ahumada con papas andinas y ensalada.',
+                URL_IMAGEN: './img/PLATOS/AlitasBBQ.webp'
             },
-            { 
-                ID_PRODUCTO: 'CARN-02', 
-                NOMBRE: 'Pechuga Rellena', 
-                CATEGORIA: 'CARNES Y PECHUGAS', 
-                PRECIO: 29.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Pechuga rellena con jamón y queso + Papas y Ensalada',
-                DESCRIPCION: 'Pechuga de pollo rellena con jamón y queso fundido, dorada a la perfección.',
-                URL_IMAGEN: './img/PLATOS/pechugaLight.jpg' 
+            {
+                ID_PRODUCTO: 'ALI-02',
+                NOMBRE: 'Alitas Acevichadas x 06 und',
+                CATEGORIA: 'PIQUEOS Y ALITAS',
+                PRECIO: 17.90,
+                ESTADO: 'Activo',
+                INCLUYE: '06 alitas acevichadas + Papas andinas + Ensalada + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: '06 alitas crujientes bañadas en nuestra cremosa salsa acevichada con papas andinas y ensalada.',
+                URL_IMAGEN: './img/PLATOS/alitasAcevichadas.webp'
             },
-            { 
-                ID_PRODUCTO: 'CARN-03', 
-                NOMBRE: 'Pechuga Light', 
-                CATEGORIA: 'CARNES Y PECHUGAS', 
-                PRECIO: 26.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Pechuga a la plancha + Ensalada fresca mixta (sin papas)',
-                DESCRIPCION: 'Opción saludable baja en grasa, tierna pechuga a la plancha con vegetales frescos.',
-                URL_IMAGEN: './img/PLATOS/pechugaLight.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'CARN-04', 
-                NOMBRE: '1/4 de Pollo Deshuesado a la Parrilla', 
-                CATEGORIA: 'CARNES Y PECHUGAS', 
-                PRECIO: 24.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Pollo deshuesado al carbón + Papas y Ensalada',
-                DESCRIPCION: 'Cuarto de pollo deshuesado y asado a la parrilla con sazón chimichurri.',
-                URL_IMAGEN: './img/PLATOS/deshuesado.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'CARN-05', 
-                NOMBRE: 'Lomo Fino', 
-                CATEGORIA: 'CARNES Y PECHUGAS', 
-                PRECIO: 58.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Porción entera + Papas doradas y Ensalada (Media porción a 29.90)',
-                DESCRIPCION: 'Corte de lomo fino suave y jugoso sellado al término de su preferencia.',
-                URL_IMAGEN: './img/PLATOS/LomoFino.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'CARN-06', 
-                NOMBRE: 'Bife a la Parrilla', 
-                CATEGORIA: 'CARNES Y PECHUGAS', 
-                PRECIO: 56.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Porción entera + Papas y Ensalada (Media porción a 28.90)',
-                DESCRIPCION: 'Bife angosto con borde de grasa crujiente y centro tierno.',
-                URL_IMAGEN: './img/PLATOS/LomoFino.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'CARN-07', 
-                NOMBRE: 'Bistec a lo Pobre', 
-                CATEGORIA: 'CARNES Y PECHUGAS', 
-                PRECIO: 32.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Bistec de res + Plátano + Huevo montado + Papas y Arroz',
-                DESCRIPCION: 'Tradicional bistec jugoso con huevo frito, plátano frito y papas crocantes.',
-                URL_IMAGEN: './img/PLATOS/LomoFino.jpg' 
+            {
+                ID_PRODUCTO: 'ALI-03',
+                NOMBRE: 'Alitas Buffalo x 06 und',
+                CATEGORIA: 'PIQUEOS Y ALITAS',
+                PRECIO: 17.90,
+                ESTADO: 'Activo',
+                INCLUYE: '06 alitas búfalo + Papas andinas + Ensalada + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: '06 alitas estilo buffalo con el punto exacto de picante, papas andinas y ensalada fresca.',
+                URL_IMAGEN: './img/PLATOS/AlitasBuffalo.webp'
             },
 
-            // 5. HELADOS Y POSTRES
-            { 
-                ID_PRODUCTO: 'POST-01', 
-                NOMBRE: 'Porción Simple de Helado', 
-                CATEGORIA: 'HELADOS Y POSTRES', 
-                PRECIO: 5.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: '2 Bolas de helado artesanal',
-                DESCRIPCION: 'Elige tus sabores favoritos: fresa, vainilla, lúcuma o chocolate.',
-                URL_IMAGEN: './img/PLATOS/helado2bolas.jpg' 
+            // 4. PARRILLAS PERSONALES
+            {
+                ID_PRODUCTO: 'PPERS-01',
+                NOMBRE: 'Porción de Molleja',
+                CATEGORIA: 'PARRILLAS PERSONALES',
+                PRECIO: 27.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Mollejas a la parrilla + Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Porción entera de tiernas mollejas marinadas y asadas a la parrilla en miniparrillero.',
+                URL_IMAGEN: './img/PLATOS/MollejaEntera.webp'
             },
-            { 
-                ID_PRODUCTO: 'POST-02', 
-                NOMBRE: 'Porción Triple de Helado', 
-                CATEGORIA: 'HELADOS Y POSTRES', 
-                PRECIO: 7.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: '3 Bolas de helado + Fudge de chocolate',
-                DESCRIPCION: 'Tres generosas bolas de helado con salsa de chocolate o fresa.',
-                URL_IMAGEN: './img/PLATOS/helado3bolas.jpg' 
+            {
+                ID_PRODUCTO: 'PPERS-02',
+                NOMBRE: '1/2 Porción de Molleja',
+                CATEGORIA: 'PARRILLAS PERSONALES',
+                PRECIO: 17.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Media porción de mollejas + Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Media porción de mollejas a la parrilla servida con papas fritas y ensalada con palta.',
+                URL_IMAGEN: './img/PLATOS/MediaMolleja.webp'
             },
-            { 
-                ID_PRODUCTO: 'POST-03', 
-                NOMBRE: 'Banana Split', 
-                CATEGORIA: 'HELADOS Y POSTRES', 
-                PRECIO: 12.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Plátano + 3 Bolas de helado + Crema chantilly + Cerezas',
-                DESCRIPCION: 'Clásico postre con plátano split, barquillos, grageas y chantilly.',
-                URL_IMAGEN: './img/PLATOS/banana-split.jpg' 
+            {
+                ID_PRODUCTO: 'PPERS-03',
+                NOMBRE: 'Chorizo a la Parrilla x 03 und',
+                CATEGORIA: 'PARRILLAS PERSONALES',
+                PRECIO: 17.00,
+                ESTADO: 'Activo',
+                INCLUYE: '03 und de chorizo a la parrilla + Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Tres chorizos parrilleros dorados al carbón con papas fritas y ensalada con palta.',
+                URL_IMAGEN: './img/PLATOS/chorizo.webp'
             },
-            { 
-                ID_PRODUCTO: 'POST-04', 
-                NOMBRE: 'Torta Tres Leches', 
-                CATEGORIA: 'HELADOS Y POSTRES', 
-                PRECIO: 8.50, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Porción individual',
-                DESCRIPCION: 'Bizcocho esponjoso bañado en tres tipos de leche con canela molida.',
-                URL_IMAGEN: './img/PLATOS/torta3leches.jpg' 
+            {
+                ID_PRODUCTO: 'PPERS-04',
+                NOMBRE: 'Choncholí',
+                CATEGORIA: 'PARRILLAS PERSONALES',
+                PRECIO: 19.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Choncholí a la parrilla + Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Tradicional choncholí crocante con sazón parrillera al carbón, papas fritas y ensalada con palta.',
+                URL_IMAGEN: './img/PLATOS/Choncholi.webp'
             },
-            { 
-                ID_PRODUCTO: 'POST-05', 
-                NOMBRE: 'Torta de Chocolate', 
-                CATEGORIA: 'HELADOS Y POSTRES', 
-                PRECIO: 8.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Porción individual',
-                DESCRIPCION: 'Porción de suave y húmeda torta de chocolate con fudge artesanal.',
-                URL_IMAGEN: './img/PLATOS/torta3leches.jpg' 
+            {
+                ID_PRODUCTO: 'PPERS-05',
+                NOMBRE: 'Champiñones',
+                CATEGORIA: 'PARRILLAS PERSONALES',
+                PRECIO: 19.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Champiñones a la parrilla + Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Frescos champiñones salteados y asados a la parrilla con papas fritas y ensalada con palta.',
+                URL_IMAGEN: './img/PLATOS/champiñones.webp'
             },
-            { 
-                ID_PRODUCTO: 'POST-06', 
-                NOMBRE: 'Gelatina en Vaso Descartable', 
-                CATEGORIA: 'HELADOS Y POSTRES', 
-                PRECIO: 2.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Vaso personal para llevar o mesa',
-                DESCRIPCION: 'Refrescante gelatina de sabores surtidos.',
-                URL_IMAGEN: './img/PLATOS/gelatinaD.jpg' 
+            {
+                ID_PRODUCTO: 'PPERS-06',
+                NOMBRE: 'Anticuchos de Corazón',
+                CATEGORIA: 'PARRILLAS PERSONALES',
+                PRECIO: 25.90,
+                ESTADO: 'Activo',
+                INCLUYE: '02 brochetas de corazón de res + Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Dos brochetas de corazón de res marinadas en ají panca y especias al carbón.',
+                URL_IMAGEN: './img/PLATOS/anticucho.webp'
             },
-            { 
-                ID_PRODUCTO: 'POST-07', 
-                NOMBRE: 'Gelatina en Vaso de Vidrio', 
-                CATEGORIA: 'HELADOS Y POSTRES', 
-                PRECIO: 3.50, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Presentación en copa de vidrio',
-                DESCRIPCION: 'Elegante presentación en copa fría con capas de sabor.',
-                URL_IMAGEN: './img/PLATOS/gelatinaV.jpg' 
+            {
+                ID_PRODUCTO: 'PPERS-07',
+                NOMBRE: 'Brasa Extremo',
+                CATEGORIA: 'PARRILLAS PERSONALES',
+                PRECIO: 31.90,
+                ESTADO: 'Activo',
+                INCLUYE: '1/4 pollo + 01 brocheta de corazón de res + 01 chorizo + Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Combinación perfecta de 1/4 de pollo a la brasa con brocheta de anticucho, chorizo, papas y ensalada con palta.',
+                URL_IMAGEN: './img/PLATOS/BrasaExtremo.webp'
             },
-            { 
-                ID_PRODUCTO: 'POST-08', 
-                NOMBRE: 'Gelatina con Gomitas', 
-                CATEGORIA: 'HELADOS Y POSTRES', 
-                PRECIO: 4.50, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Gelatina + Topping de gomitas dulces',
-                DESCRIPCION: 'Divertida combinación favorita de los niños con ositos de gomita.',
-                URL_IMAGEN: './img/PLATOS/gelatinaG.jpg' 
+            {
+                ID_PRODUCTO: 'PPERS-08',
+                NOMBRE: 'Bistec a lo Pobre',
+                CATEGORIA: 'PARRILLAS PERSONALES',
+                PRECIO: 26.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Bistec de res + Plátano frito + Huevo frito + Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Jugoso bistec de res a la parrilla servido con plátano frito, huevo montado, papas fritas y ensalada con palta.',
+                URL_IMAGEN: './img/PLATOS/bistecPobre.webp'
             },
 
-            // 6. BEBIDAS
-            { 
-                ID_PRODUCTO: 'BEB-01', 
-                NOMBRE: 'Jarra de Limonada', 
-                CATEGORIA: 'BEBIDAS', 
-                PRECIO: 12.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Jarra completa (aprox. 1 Litro)',
-                DESCRIPCION: 'Preparada al instante con limones frescos y azúcar al punto.',
-                URL_IMAGEN: './img/PLATOS/limonada.jpg' 
+            // 5. CARNES Y PECHUGAS
+            {
+                ID_PRODUCTO: 'CARN-01',
+                NOMBRE: 'Lomo Fino',
+                CATEGORIA: 'CARNES Y PECHUGAS',
+                PRECIO: 58.90,
+                PRECIO_MEDIA: 29.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Entera: 02 und de lomo fino de 190 gr aprox. (S/ 58.90) • ½ porción: 01 und (S/ 29.90) • Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Suave y jugoso lomo fino a la parrilla en miniparrillero, disponible en porción entera o media porción.',
+                URL_IMAGEN: './img/PLATOS/LomoFino.webp'
             },
-            { 
-                ID_PRODUCTO: 'BEB-02', 
-                NOMBRE: '1/2 Jarra de Limonada', 
-                CATEGORIA: 'BEBIDAS', 
-                PRECIO: 7.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Media jarra (aprox. 500ml)',
-                DESCRIPCION: 'Limonada natural clásica en presentación de media jarra.',
-                URL_IMAGEN: './img/PLATOS/limonada.jpg' 
+            {
+                ID_PRODUCTO: 'CARN-02',
+                NOMBRE: 'Bife',
+                CATEGORIA: 'CARNES Y PECHUGAS',
+                PRECIO: 57.90,
+                PRECIO_MEDIA: 28.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Entera: 02 und de bife de 190 gr aprox. (S/ 57.90) • ½ porción: 01 und (S/ 28.90) • Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Corte selecto de bife sellado al carbón en miniparrillero, disponible en porción entera o media porción.',
+                URL_IMAGEN: './img/PLATOS/Biffe.webp'
             },
-            { 
-                ID_PRODUCTO: 'BEB-03', 
-                NOMBRE: 'Jarra de Chicha Morada', 
-                CATEGORIA: 'BEBIDAS', 
-                PRECIO: 14.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Jarra completa (aprox. 1 Litro)',
-                DESCRIPCION: 'Hervida con maíz morado cusqueño, piña, manzana, canela y clavo.',
-                URL_IMAGEN: './img/PLATOS/chichaMorada.jpg' 
+            {
+                ID_PRODUCTO: 'CARN-03',
+                NOMBRE: 'Chuleta de Cerdo',
+                CATEGORIA: 'CARNES Y PECHUGAS',
+                PRECIO: 28.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Chuleta de cerdo de 190 gr aprox. + Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Chuleta de cerdo jugosa dorada al carbón, servida con papas fritas y ensalada con palta.',
+                URL_IMAGEN: './img/PLATOS/chuleta.webp'
             },
-            { 
-                ID_PRODUCTO: 'BEB-04', 
-                NOMBRE: '1/2 Jarra de Chicha Morada', 
-                CATEGORIA: 'BEBIDAS', 
-                PRECIO: 8.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Media jarra (aprox. 500ml)',
-                DESCRIPCION: 'Chicha morada casera en presentación de media jarra.',
-                URL_IMAGEN: './img/PLATOS/chichaMorada.jpg' 
+            {
+                ID_PRODUCTO: 'CARN-04',
+                NOMBRE: 'Pechuga Dayana',
+                CATEGORIA: 'CARNES Y PECHUGAS',
+                PRECIO: 34.90,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Pechuga con jamón inglés, queso Edam, tocino y champiñones + Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Nuestra especialidad de la casa: pechuga a la parrilla cubierta con jamón inglés, queso Edam, tocino y champiñones.',
+                URL_IMAGEN: './img/PLATOS/pechugaRellena.webp'
             },
-            { 
-                ID_PRODUCTO: 'BEB-05', 
-                NOMBRE: 'Jarra de Maracuyá', 
-                CATEGORIA: 'BEBIDAS', 
-                PRECIO: 14.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Jarra completa (aprox. 1 Litro)',
-                DESCRIPCION: 'Pura fruta de la pasión bien fría, refrescante y aromática.',
-                URL_IMAGEN: './img/PLATOS/maracuya.jpg' 
+            {
+                ID_PRODUCTO: 'CARN-05',
+                NOMBRE: 'Pechuga Campesina',
+                CATEGORIA: 'CARNES Y PECHUGAS',
+                PRECIO: 29.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Queso Edam, tocino y champiñones + Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Filete de pechuga a la parrilla gratinado con queso Edam, tocino crocante y champiñones.',
+                URL_IMAGEN: './img/PLATOS/PechugaCampesina.webp'
             },
-            { 
-                ID_PRODUCTO: 'BEB-06', 
-                NOMBRE: '1/2 Jarra de Maracuyá', 
-                CATEGORIA: 'BEBIDAS', 
-                PRECIO: 8.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Media jarra (aprox. 500ml)',
-                DESCRIPCION: 'Jugo de maracuyá refrescante en presentación de media jarra.',
-                URL_IMAGEN: './img/PLATOS/maracuya.jpg' 
+            {
+                ID_PRODUCTO: 'CARN-06',
+                NOMBRE: 'Pechuga a la Parrilla',
+                CATEGORIA: 'CARNES Y PECHUGAS',
+                PRECIO: 24.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Pechuga a la parrilla + Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Tierna pechuga de pollo dorada al carbón acompañada de papas fritas, ensalada con palta y cremas.',
+                URL_IMAGEN: './img/PLATOS/pechugaParrilla.webp'
             },
-            { 
-                ID_PRODUCTO: 'BEB-07', 
-                NOMBRE: 'Limonada Frozen', 
-                CATEGORIA: 'BEBIDAS', 
-                PRECIO: 10.00, 
-                ESTADO: 'Activo', 
+            {
+                ID_PRODUCTO: 'CARN-07',
+                NOMBRE: 'Pollo Deshuesado',
+                CATEGORIA: 'CARNES Y PECHUGAS',
+                PRECIO: 24.90,
+                ESTADO: 'Activo',
+                INCLUYE: '1/4 de pollo parte pierna a la parrilla + Papas fritas + Ensalada con palta + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Cuarto de pollo parte pierna deshuesado y asado a la parrilla con papas fritas y ensalada con palta.',
+                URL_IMAGEN: './img/PLATOS/deshuesado.webp'
+            },
+            {
+                ID_PRODUCTO: 'CARN-08',
+                NOMBRE: 'Pechuga Light',
+                CATEGORIA: 'CARNES Y PECHUGAS',
+                PRECIO: 27.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Pechuga a la parrilla + Solo ensalada + Cremas',
+                CORTESIA: 'Aguadito al gusto',
+                DESCRIPCION: 'Opción ligera y saludable: pechuga jugosa a la parrilla acompañada únicamente de ensalada fresca y cremas.',
+                URL_IMAGEN: './img/PLATOS/pechugaLight.webp'
+            },
+
+            // 6. PARRILLAS FAMILIARES
+            {
+                ID_PRODUCTO: 'PFAM-01',
+                NOMBRE: 'Parrillada Especial',
+                CATEGORIA: 'PARRILLAS FAMILIARES',
+                PRECIO: 99.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Para 4 personas aprox. • 01 lomo fino 190 gr, 01 bife 190 gr, 01 chuleta de cerdo, 02 brochetas de anticucho de corazón, 1/2 porción de mollejas, porción de choncholí, 1/4 pollo a la brasa, 03 chorizos + 01 porción entera de papas fritas + ensalada',
+                CORTESIA: 'Aguadito',
+                DESCRIPCION: 'Nuestra parrillada familiar más completa en miniparrillero caliente al carbón con todos los cortes y achurados.',
+                URL_IMAGEN: './img/PLATOS/parrillaEspecial.webp'
+            },
+            {
+                ID_PRODUCTO: 'PFAM-02',
+                NOMBRE: 'Parrillada Fina',
+                CATEGORIA: 'PARRILLAS FAMILIARES',
+                PRECIO: 84.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Para 4 personas aprox. • 01 lomo fino 190 gr, 01 bife 190 gr, 01 brocheta de anticucho de corazón, 1/2 porción de mollejas, porción de choncholí, 1/4 pollo a la brasa, 02 chorizos + 01 porción entera de papas fritas + ensalada',
+                CORTESIA: 'Aguadito',
+                DESCRIPCION: 'Selección de lomo fino, bife, anticucho, mollejas, choncholí, pollo a la brasa y chorizos con papas enteras y ensalada.',
+                URL_IMAGEN: './img/PLATOS/parrillaEspecial.webp'
+            },
+            {
+                ID_PRODUCTO: 'PFAM-03',
+                NOMBRE: '1/2 Parrillada',
+                CATEGORIA: 'PARRILLAS FAMILIARES',
+                PRECIO: 74.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Para 4 personas aprox. • 01 bife 190 gr, 01 chuleta de cerdo, 01 brocheta de anticucho de corazón, 1/2 porción de mollejas, porción de choncholí, 1/4 pollo a la brasa, 1/4 pollo deshuesado, 02 chorizos + 01 porción entera de papas fritas + ensalada',
+                CORTESIA: 'Aguadito',
+                DESCRIPCION: 'Generosa combinación con bife, chuleta, anticucho, mollejas, choncholí, brasa, deshuesado y chorizos con papas y ensalada.',
+                URL_IMAGEN: './img/PLATOS/MediaParrillada.webp'
+            },
+            {
+                ID_PRODUCTO: 'PFAM-04',
+                NOMBRE: 'Parrillada del Chef',
+                CATEGORIA: 'PARRILLAS FAMILIARES',
+                PRECIO: 68.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Para 4 personas aprox. • 01 bistec de res, 1/4 pollo deshuesado, 01 chuleta de cerdo, 01 brocheta de anticucho de corazón, 01 chorizo + 01 porción entera de papas fritas + ensalada',
+                CORTESIA: 'Aguadito',
+                DESCRIPCION: 'Selección especial del chef con bistec, pollo deshuesado, chuleta, anticucho y chorizo acompañada de papas enteras y ensalada.',
+                URL_IMAGEN: './img/PLATOS/parrillaChef.webp'
+            },
+
+            // 7. ENSALADAS Y GUARNICIONES
+            {
+                ID_PRODUCTO: 'ENS-01',
+                NOMBRE: 'Ensalada Especial',
+                CATEGORIA: 'ENSALADAS Y GUARNICIONES',
+                PRECIO: 15.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Lechuga, tomate, zanahoria, tocino, queso, jamón inglés y palta',
+                DESCRIPCION: 'Completa ensalada gourmet con vegetales frescos, tocino, queso, jamón inglés y palta.',
+                URL_IMAGEN: './img/PLATOS/ensalada_mixta_especial.webp'
+            },
+            {
+                ID_PRODUCTO: 'ENS-02',
+                NOMBRE: 'Ensalada Mixta',
+                CATEGORIA: 'ENSALADAS Y GUARNICIONES',
+                PRECIO: 10.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Lechuga, tomate, brócoli o vainita, champiñones y palta',
+                DESCRIPCION: 'Combinación fresca de lechuga, tomate, brócoli o vainita, champiñones salteados y palta.',
+                URL_IMAGEN: './img/PLATOS/ensalada_mixta_especial.webp'
+            },
+            {
+                ID_PRODUCTO: 'ENS-03',
+                NOMBRE: 'Ensalada Simple',
+                CATEGORIA: 'ENSALADAS Y GUARNICIONES',
+                PRECIO: 8.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Lechuga, tomate, zanahoria y palta',
+                DESCRIPCION: 'Fresca ensalada clásica de la casa con lechuga, tomate, zanahoria y palta.',
+                URL_IMAGEN: './img/PLATOS/ensalda_simple.webp'
+            },
+            {
+                ID_PRODUCTO: 'GUAR-01',
+                NOMBRE: 'Porción Entera de Papas Fritas',
+                CATEGORIA: 'ENSALADAS Y GUARNICIONES',
+                PRECIO: 18.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Porción entera familiar',
+                DESCRIPCION: 'Canasta entera de papas peruanas doradas y crujientes.',
+                URL_IMAGEN: './img/PLATOS/PapasEntera.webp'
+            },
+            {
+                ID_PRODUCTO: 'GUAR-02',
+                NOMBRE: '1/2 Porción de Papas Fritas',
+                CATEGORIA: 'ENSALADAS Y GUARNICIONES',
+                PRECIO: 10.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Media porción',
+                DESCRIPCION: 'Media canasta de papas fritas crocantes recién hechas.',
+                URL_IMAGEN: './img/PLATOS/MediaPapa.webp'
+            },
+            {
+                ID_PRODUCTO: 'GUAR-03',
+                NOMBRE: 'Porción Entera de Arroz Chaufa',
+                CATEGORIA: 'ENSALADAS Y GUARNICIONES',
+                PRECIO: 13.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Porción entera al wok',
+                DESCRIPCION: 'Generoso plato entero de arroz chaufa peruano preparado al wok.',
+                URL_IMAGEN: './img/PLATOS/chaufa.webp'
+            },
+            {
+                ID_PRODUCTO: 'GUAR-04',
+                NOMBRE: '1/2 Porción de Arroz Chaufa',
+                CATEGORIA: 'ENSALADAS Y GUARNICIONES',
+                PRECIO: 7.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Media porción al wok',
+                DESCRIPCION: 'Media porción de arroz chaufa ideal para acompañar tus platos.',
+                URL_IMAGEN: './img/PLATOS/chaufa.webp'
+            },
+            {
+                ID_PRODUCTO: 'GUAR-05',
+                NOMBRE: 'Porción de Salchicha',
+                CATEGORIA: 'ENSALADAS Y GUARNICIONES',
+                PRECIO: 4.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Salchichas doradas en rodajas',
+                DESCRIPCION: 'Porción adicional de salchichas doradas para acompañar.',
+                URL_IMAGEN: './img/PLATOS/salchicha.webp'
+            },
+            {
+                ID_PRODUCTO: 'GUAR-06',
+                NOMBRE: '1/2 Porción de Yuquitas Rellenas x 04 und',
+                CATEGORIA: 'ENSALADAS Y GUARNICIONES',
+                PRECIO: 12.90,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: '04 unidades de yuquitas rellenas',
+                DESCRIPCION: 'Crujientes bolitas de yuca doradas rellenas de queso.',
+                URL_IMAGEN: './img/PLATOS/mediaYuquitas.webp'
+            },
+            {
+                ID_PRODUCTO: 'GUAR-07',
+                NOMBRE: 'Porción Entera de Yuquitas Rellenas x 08 und',
+                CATEGORIA: 'ENSALADAS Y GUARNICIONES',
+                PRECIO: 24.90,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: '08 unidades de yuquitas rellenas',
+                DESCRIPCION: 'Porción entera para compartir con 08 yuquitas rellenas doradas.',
+                URL_IMAGEN: './img/PLATOS/enteraYuquitas.webp'
+            },
+
+            // 8. POSTRES
+            {
+                ID_PRODUCTO: 'POST-01',
+                NOMBRE: 'Torta de Chocolate',
+                CATEGORIA: 'POSTRES',
+                PRECIO: 6.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Tajada individual',
+                DESCRIPCION: 'Suave y húmeda tajada de torta de chocolate con fudge artesanal.',
+                URL_IMAGEN: './img/PLATOS/tortaChocolate.webp'
+            },
+            {
+                ID_PRODUCTO: 'POST-02',
+                NOMBRE: 'Torta Tres Leches',
+                CATEGORIA: 'POSTRES',
+                PRECIO: 6.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Tajada individual',
+                DESCRIPCION: 'Esponjoso bizcocho bañado en tres leches con crema batida y canela.',
+                URL_IMAGEN: './img/PLATOS/torta3leches.webp'
+            },
+            {
+                ID_PRODUCTO: 'POST-03',
+                NOMBRE: 'Cheesecake de Maracuyá y/o Sauco',
+                CATEGORIA: 'POSTRES',
+                PRECIO: 6.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Tajada individual (Maracuyá o Sauco)',
+                DESCRIPCION: 'Cremoso cheesecake artesanal con jalea natural de maracuyá o sauco andino.',
+                URL_IMAGEN: './img/PLATOS/cheesecake.webp'
+            },
+            {
+                ID_PRODUCTO: 'POST-04',
+                NOMBRE: 'Helado Simple',
+                CATEGORIA: 'POSTRES',
+                PRECIO: 10.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Contiene 02 bolas',
+                DESCRIPCION: 'Copa de helado con 2 bolas en sabores a elección.',
+                URL_IMAGEN: './img/PLATOS/helado2bolas.jpg'
+            },
+            {
+                ID_PRODUCTO: 'POST-05',
+                NOMBRE: 'Helado Triple',
+                CATEGORIA: 'POSTRES',
+                PRECIO: 12.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Contiene 03 bolas',
+                DESCRIPCION: 'Generosa copa con 3 bolas de helado y barquillo crocante.',
+                URL_IMAGEN: './img/PLATOS/helado3bolas.jpg'
+            },
+            {
+                ID_PRODUCTO: 'POST-06',
+                NOMBRE: 'Banana Split',
+                CATEGORIA: 'POSTRES',
+                PRECIO: 14.90,
+                ESTADO: 'Activo',
+                INCLUYE: 'Contiene 03 bolas + plátano + cerezas',
+                DESCRIPCION: 'Clásico postre con plátano fresco, 3 bolas de helado, crema chantilly y cerezas.',
+                URL_IMAGEN: './img/PLATOS/banana-split.webp'
+            },
+            {
+                ID_PRODUCTO: 'POST-07',
+                NOMBRE: 'Gelatina en Copa',
+                CATEGORIA: 'POSTRES',
+                PRECIO: 2.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Presentación en copa',
+                DESCRIPCION: 'Refrescante gelatina de sabores servida bien fría en copa.',
+                URL_IMAGEN: './img/PLATOS/gelatinaV.webp'
+            },
+
+            // 9. BEBIDAS Y GASEOSAS
+            {
+                ID_PRODUCTO: 'BEB-01',
+                NOMBRE: 'Vaso de Chicha Morada 250 ml',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 3.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Vaso 250 ml helado',
+                DESCRIPCION: 'Chicha morada natural preparada con maíz morado, frutas y especias.',
+                URL_IMAGEN: './img/PLATOS/chichaVaso.webp'
+            },
+            {
+                ID_PRODUCTO: 'BEB-02',
+                NOMBRE: 'Chicha Morada 1 Lt',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 12.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Jarra de 1 Litro',
+                DESCRIPCION: 'Jarra completa de chicha morada natural bien helada.',
+                URL_IMAGEN: './img/PLATOS/ChichaMorada.webp'
+            },
+            {
+                ID_PRODUCTO: 'BEB-03',
+                NOMBRE: 'Chicha Morada 1/2 Lt',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 6.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Media jarra 500 ml',
+                DESCRIPCION: 'Media jarra de chicha morada tradicional de la casa.',
+                URL_IMAGEN: './img/PLATOS/ChichaMorada.webp'
+            },
+            {
+                ID_PRODUCTO: 'BEB-04',
+                NOMBRE: 'Limonada 1 Lt',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 10.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Jarra de 1 Litro',
+                DESCRIPCION: 'Jarra de limonada natural preparada al momento con limones frescos.',
+                URL_IMAGEN: './img/PLATOS/limonada.webp'
+            },
+            {
+                ID_PRODUCTO: 'BEB-05',
+                NOMBRE: 'Limonada 1/2 Lt',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 5.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Media jarra 500 ml',
+                DESCRIPCION: 'Media jarra de limonada clásica fresca.',
+                URL_IMAGEN: './img/PLATOS/limonada.webp'
+            },
+            {
+                ID_PRODUCTO: 'BEB-06',
+                NOMBRE: 'Maracuyá 1 Lt',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 10.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Jarra de 1 Litro',
+                DESCRIPCION: 'Jarra completa de jugo natural de maracuyá bien frío.',
+                URL_IMAGEN: './img/PLATOS/maracuya.webp'
+            },
+            {
+                ID_PRODUCTO: 'BEB-07',
+                NOMBRE: 'Maracuyá 1/2 Lt',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 5.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Media jarra 500 ml',
+                DESCRIPCION: 'Media jarra de refrescante maracuyá natural.',
+                URL_IMAGEN: './img/PLATOS/maracuya.webp'
+            },
+            {
+                ID_PRODUCTO: 'BEB-08',
+                NOMBRE: 'Limonada Frozen',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 15.00,
+                ESTADO: 'Activo',
                 INCLUYE: 'Jarra frozen frappeada',
-                DESCRIPCION: 'Refrescante limonada frappeada al punto de nieve con un toque de hierbabuena opcional.',
-                URL_IMAGEN: './img/PLATOS/limonada.jpg' 
+                DESCRIPCION: 'Refrescante limonada frozen al punto de nieve.',
+                URL_IMAGEN: './img/PLATOS/limonadaFrozen.webp'
             },
-            { 
-                ID_PRODUCTO: 'BEB-08', 
-                NOMBRE: 'Vaso de Chicha Morada', 
-                CATEGORIA: 'BEBIDAS', 
-                PRECIO: 3.50, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Vaso helado',
-                DESCRIPCION: 'Vaso personal de chicha morada natural de la casa.',
-                URL_IMAGEN: './img/PLATOS/chichaVaso.jpg' 
+            {
+                ID_PRODUCTO: 'BEB-09',
+                NOMBRE: 'Boba Fresh 10 oz',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 10.90,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                NO_ZOOM: true,
+                INCLUYE: 'Vaso 10 oz con perlas de boba',
+                DESCRIPCION: 'Bebida refrescante con perlas explosivas de boba en presentación de 10 oz. ¡Pruébala!',
+                URL_IMAGEN: './img/PLATOS/bobafresh1.webp'
+            },
+            {
+                ID_PRODUCTO: 'BEB-10',
+                NOMBRE: 'Boba Fresh 12 oz',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 12.90,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                NO_ZOOM: true,
+                INCLUYE: 'Vaso 12 oz con perlas de boba',
+                DESCRIPCION: 'Bebida refrescante con perlas explosivas de boba en presentación grande de 12 oz. ¡Pruébala!',
+                URL_IMAGEN: './img/PLATOS/boobafresh2.webp'
+            },
+            {
+                ID_PRODUCTO: 'GAS-01',
+                NOMBRE: 'Gaseosa Personal 296 ml',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 3.50,
+                ESTADO: 'Activo',
+                INCLUYE: 'Botella personal 296 ml',
+                DESCRIPCION: 'Coca-Cola o Inca Kola personal bien helada.',
+                URL_IMAGEN: './img/PLATOS/gaseosa296ml.webp'
+            },
+            {
+                ID_PRODUCTO: 'GAS-02',
+                NOMBRE: 'Gaseosa Personal 600 ml',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 5.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Descartable 600 ml',
+                DESCRIPCION: 'Botella descartable de 600 ml en tus sabores favoritos.',
+                URL_IMAGEN: './img/PLATOS/gaseosa600ml.webp'
+            },
+            {
+                ID_PRODUCTO: 'GAS-03',
+                NOMBRE: 'Gaseosa Gordita / Jumbo',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 6.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Presentación Gordita / Jumbo',
+                DESCRIPCION: 'Inca Kola Gordita o Coca-Cola Jumbo bien helada.',
+                URL_IMAGEN: './img/PLATOS/gordita.webp'
+            },
+            {
+                ID_PRODUCTO: 'GAS-04',
+                NOMBRE: 'Gaseosa de 1 Lt',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 10.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Botella de 1 Litro',
+                DESCRIPCION: 'Gaseosa familiar de 1 Litro para compartir en mesa.',
+                URL_IMAGEN: './img/PLATOS/gaseosa1lt.webp'
+            },
+            {
+                ID_PRODUCTO: 'GAS-05',
+                NOMBRE: 'Gaseosa de 1.5 Lt',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 12.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Botella de 1.5 Litros',
+                DESCRIPCION: 'Gaseosa familiar de 1.5 Litros bien fría.',
+                URL_IMAGEN: './img/PLATOS/gaseosa1.5lt.webp'
+            },
+            {
+                ID_PRODUCTO: 'GAS-06',
+                NOMBRE: 'Gaseosa de 2.25 Lt',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 14.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Botella de 2.25 Litros',
+                DESCRIPCION: 'Gaseosa familiar grande de 2.25 Litros.',
+                URL_IMAGEN: './img/PLATOS/gaseosa2.25lt.webp'
+            },
+            {
+                ID_PRODUCTO: 'GAS-07',
+                NOMBRE: 'Gaseosa de 3 Lt',
+                CATEGORIA: 'BEBIDAS Y GASEOSAS',
+                PRECIO: 17.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Botella de 3 Litros',
+                DESCRIPCION: 'Gaseosa tamaño jumbo de 3 Litros para toda la familia.',
+                URL_IMAGEN: './img/PLATOS/gaseosa3lt.webp'
             },
 
-            // 7. COCTELES Y VINOS
-            { 
-                ID_PRODUCTO: 'TRAG-01', 
-                NOMBRE: 'Pisco Sour', 
-                CATEGORIA: 'COCTELES Y VINOS', 
-                PRECIO: 16.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Pisco quebranta, limón, jarabe, clara y amargo de angostura',
-                DESCRIPCION: 'El cóctel bandera del Perú batido con espuma cremosa.',
-                URL_IMAGEN: './img/PLATOS/piscoS.jpg' 
+            // 10. BARRA Y CÓCTELES
+            {
+                ID_PRODUCTO: 'TRAG-01',
+                NOMBRE: 'Cuba Libre',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 13.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Ron, Coca-Cola y limón',
+                DESCRIPCION: 'El clásico combinado con ron, Coca-Cola y limón en vaso largo con hielo.',
+                URL_IMAGEN: './img/PLATOS/cuba.webp'
             },
-            { 
-                ID_PRODUCTO: 'TRAG-02', 
-                NOMBRE: 'Algarrobina', 
-                CATEGORIA: 'COCTELES Y VINOS', 
-                PRECIO: 16.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Pisco, algarrobina, leche evaporada y canela',
-                DESCRIPCION: 'Dulce, cremoso y tradicional trago peruano.',
-                URL_IMAGEN: './img/PLATOS/algarrobina.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'TRAG-03', 
-                NOMBRE: 'Daiquiri de Durazno', 
-                CATEGORIA: 'COCTELES Y VINOS', 
-                PRECIO: 14.00, 
-                ESTADO: 'Activo', 
+            {
+                ID_PRODUCTO: 'TRAG-02',
+                NOMBRE: 'Daiquiri de Durazno',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 13.00,
+                ESTADO: 'Activo',
                 INCLUYE: 'Ron blanco, durazno y hielo frappe',
-                DESCRIPCION: 'Cóctel frutal suave y dulce ideal para tardes cálidas.',
-                URL_IMAGEN: './img/PLATOS/durazno.jpg' 
+                DESCRIPCION: 'Cóctel frutal suave y dulce ideal para disfrutar en mesa.',
+                URL_IMAGEN: './img/PLATOS/durazno.webp'
             },
-            { 
-                ID_PRODUCTO: 'TRAG-04', 
-                NOMBRE: 'Daiquiri de Limón', 
-                CATEGORIA: 'COCTELES Y VINOS', 
-                PRECIO: 13.00, 
-                ESTADO: 'Activo', 
+            {
+                ID_PRODUCTO: 'TRAG-03',
+                NOMBRE: 'Daiquiri de Limón',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 13.00,
+                ESTADO: 'Activo',
                 INCLUYE: 'Ron y limón al hielo',
                 DESCRIPCION: 'Clásico daiquiri cítrico y refrescante.',
-                URL_IMAGEN: './img/PLATOS/limon.jpg' 
+                URL_IMAGEN: './img/PLATOS/limon.webp'
             },
-            { 
-                ID_PRODUCTO: 'TRAG-05', 
-                NOMBRE: 'Piña Colada', 
-                CATEGORIA: 'COCTELES Y VINOS', 
-                PRECIO: 15.00, 
-                ESTADO: 'Activo', 
+            {
+                ID_PRODUCTO: 'TRAG-04',
+                NOMBRE: 'Daiquiri de Maracuyá',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 13.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Ron blanco y pulpa de maracuyá',
+                DESCRIPCION: 'Refrescante daiquiri tropical con el sabor intenso del maracuyá.',
+                URL_IMAGEN: './img/PLATOS/daiquiriMaracuyá.webp'
+            },
+            {
+                ID_PRODUCTO: 'TRAG-05',
+                NOMBRE: 'Chilcano Clásico',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 15.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Pisco, ginger ale y limón',
+                DESCRIPCION: 'Tradicional chilcano peruano fresco y burbujeante.',
+                URL_IMAGEN: './img/PLATOS/limon.webp'
+            },
+            {
+                ID_PRODUCTO: 'TRAG-07',
+                NOMBRE: 'Chilcano de Maracuyá',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 15.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Pisco, maracuyá, ginger ale y limón',
+                DESCRIPCION: 'Chilcano aromático con jugo natural de maracuyá.',
+                URL_IMAGEN: './img/PLATOS/chilcanoMaracuyá.webp'
+            },
+            {
+                ID_PRODUCTO: 'TRAG-08',
+                NOMBRE: 'Pisco Sour',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 15.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Pisco quebranta, limón, jarabe, clara y amargo de angostura',
+                DESCRIPCION: 'El cóctel bandera del Perú batido con espuma cremosa.',
+                URL_IMAGEN: './img/PLATOS/piscoS.webp'
+            },
+            {
+                ID_PRODUCTO: 'TRAG-09',
+                NOMBRE: 'Mojito',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 15.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Ron blanco, hierbabuena, limón y soda',
+                DESCRIPCION: 'Aromático, fresco y burbujeante.',
+                URL_IMAGEN: './img/PLATOS/mojito.webp'
+            },
+            {
+                ID_PRODUCTO: 'TRAG-10',
+                NOMBRE: 'Pantera Rosa',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 15.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Cóctel cremoso frutal',
+                DESCRIPCION: 'Suave y cremoso cóctel rosa favorito para brindar.',
+                URL_IMAGEN: './img/PLATOS/pr.webp'
+            },
+            {
+                ID_PRODUCTO: 'TRAG-11',
+                NOMBRE: 'Algarrobina',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 15.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Pisco, algarrobina, leche evaporada y canela',
+                DESCRIPCION: 'Dulce, cremoso y tradicional cóctel peruano.',
+                URL_IMAGEN: './img/PLATOS/algarrobina.webp'
+            },
+            {
+                ID_PRODUCTO: 'TRAG-12',
+                NOMBRE: 'Piña Colada',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 15.00,
+                ESTADO: 'Activo',
                 INCLUYE: 'Ron, piña y crema de coco',
                 DESCRIPCION: 'Cremoso cóctel dulce caribeño.',
-                URL_IMAGEN: './img/PLATOS/pina.jpg' 
+                URL_IMAGEN: './img/PLATOS/pina.webp'
             },
-            { 
-                ID_PRODUCTO: 'TRAG-06', 
-                NOMBRE: 'Cuba Libre', 
-                CATEGORIA: 'COCTELES Y VINOS', 
-                PRECIO: 13.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Ron, Coca Cola y limón',
-                DESCRIPCION: 'El trago clásico con hielo en vaso largo.',
-                URL_IMAGEN: './img/PLATOS/cuba.jpg' 
+            {
+                ID_PRODUCTO: 'TRAG-15',
+                NOMBRE: 'Receta de Amor',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 15.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Creación especial de la casa',
+                DESCRIPCION: 'Cóctel especial con notas dulces y tropicales.',
+                URL_IMAGEN: './img/PLATOS/ra.webp'
             },
-            { 
-                ID_PRODUCTO: 'TRAG-07', 
-                NOMBRE: 'Mojito', 
-                CATEGORIA: 'COCTELES Y VINOS', 
-                PRECIO: 15.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Ron blanco, hierbabuena y soda',
-                DESCRIPCION: 'Aromático, fresco y burbujeante.',
-                URL_IMAGEN: './img/PLATOS/mojito.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'TRAG-08', 
-                NOMBRE: 'Machu Picchu', 
-                CATEGORIA: 'COCTELES Y VINOS', 
-                PRECIO: 16.00, 
-                ESTADO: 'Activo', 
+            {
+                ID_PRODUCTO: 'TRAG-16',
+                NOMBRE: 'Machupicchu',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 16.00,
+                ESTADO: 'Activo',
                 INCLUYE: 'Pisco, menta, naranja y granadina',
                 DESCRIPCION: 'Trago tricolor emblemático del Perú.',
-                URL_IMAGEN: './img/PLATOS/mp.jpg' 
+                URL_IMAGEN: './img/PLATOS/mp.webp'
             },
-            { 
-                ID_PRODUCTO: 'TRAG-09', 
-                NOMBRE: 'Pantera Rosa', 
-                CATEGORIA: 'COCTELES Y VINOS', 
-                PRECIO: 15.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Cóctel frutal dulce',
-                DESCRIPCION: 'Suave y cremoso cóctel rosa favorito para brindar.',
-                URL_IMAGEN: './img/PLATOS/pr.jpg' 
+            {
+                ID_PRODUCTO: 'TRAG-17',
+                NOMBRE: 'Jarra 1 Lt Pisco Sour',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 45.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Jarra completa de 1 Litro',
+                DESCRIPCION: 'Nuestro clásico Pisco Sour en jarra de 1 litro ideal para compartir en mesa.',
+                URL_IMAGEN: './img/PLATOS/piscoS.webp'
             },
-            { 
-                ID_PRODUCTO: 'TRAG-10', 
-                NOMBRE: 'Receta de Amor', 
-                CATEGORIA: 'COCTELES Y VINOS', 
-                PRECIO: 15.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Creación de la casa',
-                DESCRIPCION: 'Cóctel especial con notas dulces y tropicales.',
-                URL_IMAGEN: './img/PLATOS/ra.jpg' 
+            {
+                ID_PRODUCTO: 'TRAG-18',
+                NOMBRE: 'Jarra 1 Lt Piña Colada',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 50.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Jarra completa de 1 Litro',
+                DESCRIPCION: 'Cremosa Piña Colada en jarra de 1 litro para brindar en grupo.',
+                URL_IMAGEN: './img/PLATOS/jarraPiñaColada.webp'
             },
-            { 
-                ID_PRODUCTO: 'TRAG-11', 
-                NOMBRE: 'Jarra de Sangría', 
-                CATEGORIA: 'COCTELES Y VINOS', 
-                PRECIO: 25.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Vino tinto y frutas picadas',
+            {
+                ID_PRODUCTO: 'TRAG-19',
+                NOMBRE: 'Jarra de Sangría',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 25.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Vino tinto y frutas picadas (1 Litro)',
                 DESCRIPCION: 'Jarra completa de refrescante sangría artesanal.',
-                URL_IMAGEN: './img/PLATOS/sangria.jpg' 
+                URL_IMAGEN: './img/PLATOS/Sangria.webp'
             },
-            { 
-                ID_PRODUCTO: 'TRAG-12', 
-                NOMBRE: '1/2 Jarra de Sangría', 
-                CATEGORIA: 'COCTELES Y VINOS', 
-                PRECIO: 12.50, 
-                ESTADO: 'Activo', 
+            {
+                ID_PRODUCTO: 'TRAG-20',
+                NOMBRE: '1/2 Sangría',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 13.00,
+                ESTADO: 'Activo',
                 INCLUYE: 'Media jarra con frutas',
                 DESCRIPCION: 'Media jarra de sangría preparada al instante.',
-                URL_IMAGEN: './img/PLATOS/sangria2.jpg' 
+                URL_IMAGEN: './img/PLATOS/MediaSangria.webp'
             },
-            { 
-                ID_PRODUCTO: 'TRAG-13', 
-                NOMBRE: 'Botella de Vino', 
-                CATEGORIA: 'COCTELES Y VINOS', 
-                PRECIO: 38.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Botella 750ml a elección',
-                DESCRIPCION: 'Vino tinto o semiseco ideal para maridar con carnes y brasas.',
-                URL_IMAGEN: './img/PLATOS/vino.jpg' 
+            {
+                ID_PRODUCTO: 'CAL-01',
+                NOMBRE: 'Té Piteado 1 Lt',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 20.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Jarra térmica 1 Litro con pisco/cañazo y limón',
+                DESCRIPCION: 'Tradicional bebida caliente cusqueña perfecta para las noches frías.',
+                URL_IMAGEN: './img/PLATOS/tePiteado.webp'
             },
-
-            // 8. PORCIONES Y ENSALADAS
-            { 
-                ID_PRODUCTO: 'PORC-01', 
-                NOMBRE: 'Ensalada Simple', 
-                CATEGORIA: 'PORCIONES Y ENSALADAS', 
-                PRECIO: 6.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Lechuga, tomate y pepino con vinagreta',
-                DESCRIPCION: 'Fresca ensalada clásica de la casa con vinagreta artesanal.',
-                URL_IMAGEN: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600' 
+            {
+                ID_PRODUCTO: 'CAL-02',
+                NOMBRE: '1/2 Jarra de Té Piteado',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 10.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Media jarra caliente',
+                DESCRIPCION: 'Media jarra de té piteado tradicional bien caliente.',
+                URL_IMAGEN: './img/PLATOS/tePiteado.webp'
             },
-            { 
-                ID_PRODUCTO: 'PORC-02', 
-                NOMBRE: 'Ensalada Especial', 
-                CATEGORIA: 'PORCIONES Y ENSALADAS', 
-                PRECIO: 10.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Palta, betarraga, zanahoria, choclo y vegetales frescos',
-                DESCRIPCION: 'Generosa ensalada con palta cremosa y vegetales cocidos y frescos.',
-                URL_IMAGEN: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600' 
+            {
+                ID_PRODUCTO: 'CAL-03',
+                NOMBRE: 'Café',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 3.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Taza caliente',
+                DESCRIPCION: 'Café pasado caliente recién preparado.',
+                URL_IMAGEN: './img/PLATOS/cafe.webp'
             },
-            { 
-                ID_PRODUCTO: 'PORC-03', 
-                NOMBRE: 'Mixta Especial', 
-                CATEGORIA: 'PORCIONES Y ENSALADAS', 
-                PRECIO: 12.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Variedad de verduras frescas, cocidas y queso fresco',
-                DESCRIPCION: 'Gran plato de ensalada surtida para acompañar cualquier plato fuerte.',
-                URL_IMAGEN: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600' 
+            {
+                ID_PRODUCTO: 'CAL-04',
+                NOMBRE: 'Infusiones',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 2.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Té puro, manzanilla, anís, etc.',
+                DESCRIPCION: 'Taza de infusión caliente a elección: té puro, manzanilla, anís y más.',
+                URL_IMAGEN: './img/PLATOS/infusiones.webp'
             },
-            { 
-                ID_PRODUCTO: 'PORC-04', 
-                NOMBRE: 'Porción de Arroz Chaufa', 
-                CATEGORIA: 'PORCIONES Y ENSALADAS', 
-                PRECIO: 7.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Porción personal completa',
-                DESCRIPCION: 'Arroz chaufa peruano con cebollita china, huevo y sazón oriental.',
-                URL_IMAGEN: './img/PLATOS/chaufa.jpg' 
+            {
+                ID_PRODUCTO: 'CERV-01',
+                NOMBRE: 'Cerveza 310 ml',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 7.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Dorada, trigo o negra (310 ml)',
+                DESCRIPCION: 'Cerveza personal bien helada en presentaciones dorada, trigo o negra.',
+                URL_IMAGEN: './img/PLATOS/Cerveza310ml.webp'
             },
-            { 
-                ID_PRODUCTO: 'PORC-05', 
-                NOMBRE: '1/2 Porción de Arroz Chaufa', 
-                CATEGORIA: 'PORCIONES Y ENSALADAS', 
-                PRECIO: 4.50, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Media porción de guarnición',
-                DESCRIPCION: 'Porción justa de arroz chaufa para complementar tu plato.',
-                URL_IMAGEN: './img/PLATOS/chaufa.jpg' 
+            {
+                ID_PRODUCTO: 'VIN-01',
+                NOMBRE: 'Champagne 750 ml',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 25.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Botella 750 ml',
+                DESCRIPCION: 'Botella de champagne ideal para celebrar cumpleaños y momentos especiales.',
+                URL_IMAGEN: './img/PLATOS/champagne.webp'
             },
-            { 
-                ID_PRODUCTO: 'PORC-06', 
-                NOMBRE: 'Porción de Papas Fritas', 
-                CATEGORIA: 'PORCIONES Y ENSALADAS', 
-                PRECIO: 7.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Canasta personal de papas fritas',
-                DESCRIPCION: 'Papas peruanas seleccionadas, crujientes por fuera y suaves por dentro.',
-                URL_IMAGEN: './img/PLATOS/papa.jpg' 
+            {
+                ID_PRODUCTO: 'VIN-02',
+                NOMBRE: 'Vino Queirolo 750 ml',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 30.00,
+                ESTADO: 'Activo',
+                INCLUYE: 'Rosé y/o Borgoña (750 ml)',
+                DESCRIPCION: 'Botella de vino Santiago Queirolo Rosé o Borgoña para acompañar tus parrillas.',
+                URL_IMAGEN: './img/PLATOS/vinoQueirolo.webp'
             },
-            { 
-                ID_PRODUCTO: 'PORC-07', 
-                NOMBRE: '1/2 Porción de Papas Fritas', 
-                CATEGORIA: 'PORCIONES Y ENSALADAS', 
-                PRECIO: 4.50, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Media canasta de papas',
-                DESCRIPCION: 'Media ración de papas crocantes para picar.',
-                URL_IMAGEN: './img/PLATOS/papa.jpg' 
+            {
+                ID_PRODUCTO: 'VIN-03',
+                NOMBRE: 'Vino Mistela 750 ml',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 35.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Higo (750 ml)',
+                DESCRIPCION: 'Dulce y aromático vino mistela de higo en botella de 750 ml.',
+                URL_IMAGEN: './img/PLATOS/vinoMistela.webp'
             },
-            { 
-                ID_PRODUCTO: 'PORC-08', 
-                NOMBRE: 'Porción de Salchicha', 
-                CATEGORIA: 'PORCIONES Y ENSALADAS', 
-                PRECIO: 6.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Salchichas en rodajas doradas',
-                DESCRIPCION: 'Rodajas de salchicha parrillera doradas para acompañar o añadir.',
-                URL_IMAGEN: './img/PLATOS/salchicha.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'PORC-09', 
-                NOMBRE: 'Aguadito Especial', 
-                CATEGORIA: 'PORCIONES Y ENSALADAS', 
-                PRECIO: 5.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Tazón caliente reconfortante',
-                DESCRIPCION: 'Tradicional aguadito con hierbas aromáticas y concentrado de sabor.',
-                URL_IMAGEN: './img/PLATOS/aguadito.jpg' 
-            },
-
-            // 9. COMBOS Y PROMOCIONES
-            { 
-                ID_PRODUCTO: 'COMB-01', 
-                NOMBRE: 'Parrilla Especial + Botella de Vino', 
-                CATEGORIA: 'COMBOS Y PROMOCIONES', 
-                PRECIO: 109.90, 
-                ESTADO: 'Activo', 
-                INCLUYE: 'Parrillada Especial familiar + 1 Botella de Vino',
-                DESCRIPCION: 'Gran Parrillada Especial con todos los cortes de carne y achurados, papas, ensaladas y una botella de vino para celebrar.',
-                URL_IMAGEN: './img/PLATOS/parrillaEspecial.jpg' 
-            },
-            { 
-                ID_PRODUCTO: 'COMB-02', 
-                NOMBRE: 'Pollo Entero + Jarra de Maracuyá o Limonada', 
-                CATEGORIA: 'COMBOS Y PROMOCIONES', 
-                PRECIO: 95.00, 
-                ESTADO: 'Activo', 
-                INCLUYE: '1 Pollo a la brasa + Papas + Ensalada + 1 Jarra (1L)',
-                DESCRIPCION: '1 Pollo entero con papas familiares y ensalada, acompañado de una jarra de refresco natural a elegir.',
-                URL_IMAGEN: './img/PLATOS/PolloEntero.jpg' 
+            {
+                ID_PRODUCTO: 'VIN-04',
+                NOMBRE: 'Vino Semi Seco 750 ml',
+                CATEGORIA: 'BARRA Y CÓCTELES',
+                PRECIO: 50.00,
+                ESTADO: 'Activo',
+                NUEVO: true,
+                INCLUYE: 'Frontera (750 ml)',
+                DESCRIPCION: 'Botella de vino semi seco Frontera de 750 ml para un brindis inolvidable.',
+                URL_IMAGEN: './img/PLATOS/vinoSemiSeco.webp'
             }
         ];
 
@@ -1791,7 +2170,18 @@
         }
 
         // Imagen de reserva SVG ultraligera y segura (no satura red, 100% offline)
-        const DEFAULT_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250' width='400' height='250'%3E%3Crect width='400' height='250' fill='%231a1a24'/%3E%3Ctext x='50%25' y='45%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='38'%3E🍗%3C/text%3E%3Ctext x='50%25' y='68%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='600' font-size='14' fill='%23FF6B35'%3EPoller%C3%ADa Dayana%3C/text%3E%3C/svg%3E";
+        function makeFallbackImg(emoji = '🍗', subtitle = 'Pollería Dayana') {
+            return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250"><rect width="400" height="250" fill="#1a1a24"/><text x="50%" y="44%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="46">${emoji}</text><text x="50%" y="70%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="14" fill="#FF6B35">${subtitle}</text></svg>`)}`;
+        }
+        const DEFAULT_IMG = makeFallbackImg('🍗', 'Pollería Dayana');
+
+        function handleImgOrientation(imgEl) {
+            if (imgEl && imgEl.naturalHeight > imgEl.naturalWidth) {
+                imgEl.classList.add('is-portrait');
+            } else if (imgEl) {
+                imgEl.classList.remove('is-portrait');
+            }
+        }
 
         // Inicializador del carrusel hero
         function initHeroCarousel() {
@@ -1826,11 +2216,6 @@
             initHeroCarousel();
             loadProducts();
             document.getElementById('searchProducts').addEventListener('input', filterProducts);
-            
-            const jokeModalEl = document.getElementById('modalJoke');
-            if (jokeModalEl) {
-                jokeModalEl.addEventListener('hidden.bs.modal', stopJokeVideo);
-            }
         });
 
         function loadProducts() {
@@ -1861,22 +2246,31 @@
 
             let html = '';
             activos.forEach(p => {
-                const img = p.URL_IMAGEN || DEFAULT_IMG;
+                const img = p.URL_IMAGEN || (p.EMOJI ? makeFallbackImg(p.EMOJI, p.NOMBRE) : DEFAULT_IMG);
+                const imgClass = (p.NO_ZOOM || !p.URL_IMAGEN) ? 'dish-img' : 'dish-img dish-img-zoom';
                 const desc = p.DESCRIPCION || 'Exquisito plato preparado al momento con los mejores ingredientes de la casa.';
+                const nuevoBadge = p.NUEVO ? '<span class="dish-badge-new"><i class="fas fa-sparkles me-1"></i>¡NUEVO!</span>' : '';
+                const cortesiaHtml = p.CORTESIA ? `<div class="dish-cortesia"><i class="fas fa-gift"></i> Cortesía: ${p.CORTESIA}</div>` : '';
+                const precioMediaHtml = p.PRECIO_MEDIA ? `<span class="dish-price-sub">½ porción: S/ ${Number(p.PRECIO_MEDIA).toFixed(2)}</span>` : '';
 
                 html += `
                     <article class="dish-card animate__animated animate__fadeIn" onclick="openDishDetail('${p.ID_PRODUCTO}')">
                         <div class="dish-img-wrapper">
                             <span class="dish-badge">${p.CATEGORIA}</span>
-                            <img src="${img}" alt="${p.NOMBRE}" class="dish-img" loading="lazy" onerror="this.onerror=null; this.src=DEFAULT_IMG;">
+                            ${nuevoBadge}
+                            <img src="${img}" alt="${p.NOMBRE}" class="${imgClass}" loading="lazy" onload="handleImgOrientation(this)" onerror="this.onerror=null; this.src=DEFAULT_IMG;">
                         </div>
                         <div class="dish-body">
                             <div>
                                 <h3 class="dish-title">${p.NOMBRE}</h3>
                                 <p class="dish-desc">${desc}</p>
+                                ${cortesiaHtml}
                             </div>
                             <div class="dish-footer">
-                                <span class="dish-price">S/ ${Number(p.PRECIO).toFixed(2)}</span>
+                                <div>
+                                    <span class="dish-price">S/ ${Number(p.PRECIO).toFixed(2)}</span>
+                                    ${precioMediaHtml}
+                                </div>
                                 <span class="dish-view-btn"><i class="fas fa-eye"></i> Ver detalle</span>
                             </div>
                         </div>
@@ -1901,6 +2295,7 @@
         function selectCategory(button, category) {
             document.querySelectorAll('.category-tab').forEach(b => b.classList.remove('active'));
             button.classList.add('active');
+            document.getElementById('searchProducts').value = '';
 
             if (category === 'all') {
                 renderProducts(allProducts);
@@ -1911,9 +2306,14 @@
 
         function filterProducts() {
             const query = document.getElementById('searchProducts').value.toLowerCase().trim();
+            if (query.length > 0) {
+                document.querySelectorAll('.category-tab').forEach(b => b.classList.toggle('active', b.dataset.category === 'all'));
+            }
             const filtered = allProducts.filter(p => 
                 p.NOMBRE.toLowerCase().includes(query) || 
-                p.CATEGORIA.toLowerCase().includes(query)
+                p.CATEGORIA.toLowerCase().includes(query) ||
+                (p.INCLUYE && p.INCLUYE.toLowerCase().includes(query)) ||
+                (p.DESCRIPCION && p.DESCRIPCION.toLowerCase().includes(query))
             );
             renderProducts(filtered);
         }
@@ -1923,58 +2323,44 @@
             if (!prod) return;
 
             const modalImg = document.getElementById('modalImg');
+            modalImg.classList.remove('is-portrait');
+            modalImg.onload = function() {
+                handleImgOrientation(this);
+            };
             modalImg.onerror = function() {
                 this.onerror = null;
-                this.src = DEFAULT_IMG;
+                this.src = prod.EMOJI ? makeFallbackImg(prod.EMOJI, prod.NOMBRE) : DEFAULT_IMG;
             };
-            modalImg.src = prod.URL_IMAGEN || DEFAULT_IMG;
+            modalImg.src = prod.URL_IMAGEN || (prod.EMOJI ? makeFallbackImg(prod.EMOJI, prod.NOMBRE) : DEFAULT_IMG);
 
             document.getElementById('modalTitle').textContent = prod.NOMBRE;
             document.getElementById('modalCategory').textContent = prod.CATEGORIA;
-            document.getElementById('modalPrice').textContent = `S/ ${Number(prod.PRECIO).toFixed(2)}`;
+            document.getElementById('modalPrice').innerHTML = prod.PRECIO_MEDIA
+                ? `S/ ${Number(prod.PRECIO).toFixed(2)} <small class="d-block fs-6 text-muted fw-semibold">½ porción: S/ ${Number(prod.PRECIO_MEDIA).toFixed(2)}</small>`
+                : `S/ ${Number(prod.PRECIO).toFixed(2)}`;
             document.getElementById('modalDescription').textContent = prod.DESCRIPCION || 'Preparado con nuestra receta tradicional.';
 
             const pillsContainer = document.getElementById('modalPills');
+            let pillsHtml = '';
             if (prod.INCLUYE) {
-                pillsContainer.innerHTML = `<span class="dish-feature-pill"><i class="fas fa-check-circle text-success"></i> ${prod.INCLUYE}</span>`;
-            } else {
-                pillsContainer.innerHTML = '';
+                pillsHtml += `<span class="dish-feature-pill"><i class="fas fa-check-circle text-success"></i> ${prod.INCLUYE}</span>`;
             }
+            if (prod.CORTESIA) {
+                pillsHtml += `<span class="dish-feature-pill" style="border-color: rgba(245, 158, 11, 0.4); color: #d97706;"><i class="fas fa-gift"></i> Cortesía: ${prod.CORTESIA}</span>`;
+            }
+            pillsContainer.innerHTML = pillsHtml;
 
             bootstrap.Modal.getOrCreateInstance(document.getElementById('modalDish')).show();
         }
 
-        function triggerJokeOrder() {
-            const dishModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('modalDish'));
+        function openOrderFromDish() {
+            const dishModalEl = document.getElementById('modalDish');
+            const dishModal = bootstrap.Modal.getOrCreateInstance(dishModalEl);
+            dishModalEl.addEventListener('hidden.bs.modal', function onHidden() {
+                dishModalEl.removeEventListener('hidden.bs.modal', onHidden);
+                openOrderInfoModal();
+            });
             dishModal.hide();
-
-            const jokeModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('modalJoke'));
-            jokeModal.show();
-
-            const video = document.getElementById('jokeVideo');
-            if (video) {
-                video.currentTime = 0;
-                video.muted = false;
-                video.volume = 1.0;
-                setTimeout(() => {
-                    const playPromise = video.play();
-                    if (playPromise !== undefined) {
-                        playPromise.catch(err => {
-                            console.log("Autoplay con audio requiere interacción:", err);
-                            video.muted = true;
-                            video.play();
-                        });
-                    }
-                }, 200);
-            }
-        }
-
-        function stopJokeVideo() {
-            const video = document.getElementById('jokeVideo');
-            if (video) {
-                video.pause();
-                video.currentTime = 0;
-            }
         }
 
         function openPaymentsModal() {
